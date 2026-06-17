@@ -1,0 +1,3602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>نظام الغياب الذكي | الإصدار الذهبي المعتمد</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23caa14a'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Tajawal'%3Eغ%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23caa14a'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Tajawal'%3Eغ%3C/text%3E%3C/svg%3E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="نظام الغياب">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="msapplication-TileColor" content="#0f172a">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --panel-glass: rgba(30, 41, 59, 0.7);
+            --card-glass: rgba(255, 255, 255, 0.04);
+            --card-hover: rgba(255, 255, 255, 0.06);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: #1e293b;
+            --input-border: rgba(255, 255, 255, 0.15);
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --lock-card-bg: rgba(30, 41, 59, 0.65);
+            --footer-bg: rgba(15, 23, 42, 0.2);
+            --ranking-bg: rgba(15, 23, 42, 0.6);
+            --control-bg: rgba(15, 23, 42, 0.4);
+            --stat-bg: rgba(255, 255, 255, 0.03);
+            --chip-border: rgba(255, 255, 255, 0.06);
+            --toast-bg: rgba(30, 41, 59, 0.9);
+            --toast-border: rgba(255, 255, 255, 0.1);
+            --search-bg: #1e293b;
+            --search-border: rgba(255, 255, 255, 0.1);
+            --select-bg: #1e293b;
+            --select-border: rgba(255, 255, 255, 0.15);
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --gold-solid: #caa14a;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --wa-color: #25D366;
+            --sms-color: #3b82f6;
+            --transition-speed: 0.3s;
+        }
+
+        [data-theme="light"] {
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --panel-glass: rgba(255, 255, 255, 0.7);
+            --card-glass: rgba(255, 255, 255, 0.6);
+            --card-hover: rgba(255, 255, 255, 0.9);
+            --text-light: #0f172a;
+            --text-muted: #475569;
+            --input-bg: #ffffff;
+            --input-border: rgba(0, 0, 0, 0.15);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --lock-card-bg: rgba(255, 255, 255, 0.85);
+            --footer-bg: rgba(255, 255, 255, 0.2);
+            --ranking-bg: rgba(255, 255, 255, 0.6);
+            --control-bg: rgba(255, 255, 255, 0.4);
+            --stat-bg: rgba(255, 255, 255, 0.6);
+            --chip-border: rgba(0, 0, 0, 0.06);
+            --toast-bg: rgba(255, 255, 255, 0.9);
+            --toast-border: rgba(0, 0, 0, 0.1);
+            --search-bg: #ffffff;
+            --search-border: rgba(0, 0, 0, 0.15);
+            --select-bg: #ffffff;
+            --select-border: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            transition: background-color var(--transition-speed) ease, 
+                        color var(--transition-speed) ease, 
+                        border-color var(--transition-speed) ease,
+                        box-shadow var(--transition-speed) ease,
+                        backdrop-filter var(--transition-speed) ease;
+        }
+
+        .student-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-gold-glow {
+            transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        .install-pwa-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gold-gradient);
+            color: #0f172a;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 100000;
+            font-size: 0.9rem;
+            animation: fadeUp 0.5s ease;
+        }
+        .install-pwa-btn:hover { transform: translateY(-2px); }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .lock-screen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: all 0.5s ease-out;
+        }
+
+        [data-theme="light"] .lock-screen-overlay {
+            background: radial-gradient(circle at center, #e2e8f0 0%, #f1f5f9 100%);
+        }
+
+        .lock-card {
+            background: var(--lock-card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 35px 25px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 40px 80px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.1);
+            animation: lockCardIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        [data-theme="light"] .lock-card {
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        @keyframes lockCardIn {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .lock-icon-container {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background: rgba(202, 161, 74, 0.1);
+            border: 1px solid rgba(202, 161, 74, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-solid);
+            font-size: 1.8rem;
+            box-shadow: 0 0 20px rgba(202, 161, 74, 0.1);
+        }
+
+        .lock-card h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .lock-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .lock-date-container {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        [data-theme="light"] .lock-date-container {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .lock-date-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lock-date-item.hijri {
+            color: var(--gold-solid);
+        }
+
+        .lock-date-item.gregorian {
+            color: var(--text-light);
+            opacity: 0.9;
+        }
+
+        [data-theme="light"] .lock-date-item.gregorian {
+            color: #0f172a;
+        }
+
+        .pin-input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .pin-input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--text-light);
+            font-size: 1.4rem;
+            letter-spacing: 8px;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .pin-input:focus {
+            border-color: var(--gold-solid);
+            box-shadow: 0 0 15px rgba(202, 161, 74, 0.25);
+            background: var(--input-bg);
+        }
+
+        .btn-settings-lock {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 5px;
+        }
+
+        .btn-settings-lock:hover {
+            color: var(--gold-solid);
+        }
+
+        .change-pin-panel {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            animation: fadeIn 0.3s ease;
+        }
+
+        [data-theme="light"] .change-pin-panel {
+            border-top-color: rgba(0,0,0,0.08);
+        }
+
+        .change-pin-panel input {
+            letter-spacing: 3px;
+            font-size: 1rem;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .glass-main-card {
+            background: var(--panel-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        [data-theme="light"] .glass-main-card {
+            border-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .network-status-bar {
+            background: var(--success);
+            color: #0f172a;
+            text-align: center;
+            padding: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .network-status-bar.offline {
+            background: var(--warning);
+            color: #0f172a;
+        }
+
+        .header-modern {
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(0,0,0,0) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        [data-theme="light"] .header-modern {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(0,0,0,0) 100%);
+            border-bottom-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .header-modern h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-modern h1 i {
+            font-size: 2.2rem;
+            color: var(--gold-solid);
+            -webkit-text-fill-color: initial;
+        }
+
+        .subhead {
+            color: var(--text-muted);
+            margin-top: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        #syncBanner {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--warning);
+            margin: 0 30px 20px;
+            padding: 16px;
+            border-radius: 16px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .control-luxury {
+            background: var(--control-bg);
+            padding: 24px 32px;
+            margin: 30px;
+            border-radius: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--chip-border);
+        }
+
+        .class-selector {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .class-selector label {
+            display: block;
+            font-weight: 700;
+            color: var(--gold-solid);
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .custom-select {
+            width: 100%;
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--select-border);
+            background: var(--select-bg);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23caa14a'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 20px center;
+            background-size: 16px;
+        }
+
+        .custom-select option {
+            background: var(--select-bg);
+            color: var(--text-light);
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-chip {
+            background: var(--stat-bg);
+            border: 1px solid var(--chip-border);
+            padding: 12px 24px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 140px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(202, 161, 74, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-solid);
+            font-size: 1.1rem;
+        }
+
+        .stat-icon.danger-mode {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 1.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .stat-label-modern {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .btn-gold-glow {
+            background: var(--gold-gradient);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(202, 161, 74, 0.2);
+        }
+
+        .btn-gold-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(202, 161, 74, 0.4);
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            padding: 0 30px 40px;
+        }
+
+        .student-card {
+            background: var(--card-glass);
+            border-radius: 20px;
+            border: 1px solid var(--chip-border);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .student-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(202, 161, 74, 0.3);
+            background: var(--card-hover);
+        }
+
+        .student-card.absent-bg {
+            background: linear-gradient(145deg, rgba(239, 68, 68, 0.08) 0%, var(--card-glass) 100%);
+            border-right: 4px solid var(--danger);
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        [data-theme="light"] .student-card.absent-bg {
+            background: linear-gradient(145deg, rgba(239, 68, 68, 0.1) 0%, rgba(255, 255, 255, 0.8) 100%);
+        }
+
+        .student-card.warning-bg {
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.15) 0%, var(--card-glass) 100%);
+            border-right: 4px solid var(--warning);
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        [data-theme="light"] .student-card.warning-bg {
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.15) 0%, rgba(255, 255, 255, 0.8) 100%);
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .student-name-modern { 
+            font-size: 1.1rem; 
+            font-weight: 700; 
+            color: var(--text-light);
+        }
+
+        [data-theme="light"] .student-name-modern {
+            color: #0f172a;
+        }
+
+        .absence-badge {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .warning-badge {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+            font-weight: 800;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            animation: pulse-warning 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-warning {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .phone-chip {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+            flex: 1;
+            min-width: 60px;
+        }
+
+        .btn-wa-modern { background: rgba(37, 211, 102, 0.15); color: var(--wa-color); border: 1px solid rgba(37, 211, 102, 0.2); }
+        .btn-wa-modern:hover { background: var(--wa-color); color: #0f172a; }
+
+        .btn-sms-modern { background: rgba(59, 130, 246, 0.15); color: var(--sms-color); border: 1px solid rgba(59, 130, 246, 0.2); }
+        .btn-sms-modern:hover { background: var(--sms-color); color: white; }
+
+        .btn-cancel-modern {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            width: 100%;
+        }
+        .btn-cancel-modern:hover { background: var(--danger); color: white; }
+
+        .empty-state { text-align: center; padding: 80px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 3rem; color: var(--gold-solid); margin-bottom: 16px; opacity: 0.7; }
+
+        .footer-elegant { 
+            text-align: center; 
+            padding: 24px; 
+            font-size: 0.8rem; 
+            color: var(--text-muted); 
+            border-top: 1px solid var(--chip-border); 
+            background: var(--footer-bg); 
+        }
+        .footer-elegant strong { color: var(--gold-solid); }
+
+        .toast-notify {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--toast-bg);
+            color: var(--text-light);
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 100000;
+            box-shadow: 0 15px 35px var(--shadow-color);
+            border: 1px solid var(--toast-border);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            animation: fadeUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ranking-panel {
+            margin: 20px 30px;
+        }
+        
+        .ranking-container {
+            background: var(--ranking-bg);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(202, 161, 74, 0.3);
+        }
+        
+        .ranking-item {
+            background: var(--card-glass);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-right: 3px solid var(--gold-solid);
+            transition: all 0.2s;
+        }
+        
+        .ranking-item:hover {
+            background: var(--card-hover);
+            transform: translateX(-5px);
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 6px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        
+        [data-theme="light"] .progress-bar {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-solid), #f59e0b);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .cloud-sync-btn {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .cloud-sync-btn:hover {
+            background: var(--sms-color);
+            color: white;
+        }
+
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--chip-border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            color: var(--text-light);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--gold-solid);
+            background: rgba(202, 161, 74, 0.1);
+        }
+
+        [data-theme="light"] .theme-toggle-btn {
+            border-color: rgba(0, 0, 0, 0.1);
+            color: #0f172a;
+        }
+
+        [data-theme="light"] .theme-toggle-btn:hover {
+            border-color: var(--gold-solid);
+            background: rgba(202, 161, 74, 0.1);
+        }
+
+        .lock-theme-toggle {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 6px 14px;
+            color: var(--text-light);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .lock-theme-toggle:hover {
+            border-color: var(--gold-solid);
+            background: rgba(202, 161, 74, 0.1);
+        }
+
+        [data-theme="light"] .lock-theme-toggle {
+            border-color: rgba(0, 0, 0, 0.1);
+            color: #0f172a;
+        }
+
+        [data-theme="light"] .lock-theme-toggle:hover {
+            border-color: var(--gold-solid);
+            background: rgba(202, 161, 74, 0.1);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .student-card { animation: cardIn 0.4s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+        @keyframes cardIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .school-name-badge {
+            color: #3b82f6 !important;
+            font-size: 1.3rem !important;
+            font-weight: 700;
+            background: rgba(59, 130, 246, 0.12) !important;
+            padding: 6px 20px !important;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.3) !important;
+            transition: all 0.3s ease;
+        }
+
+        .school-name-badge i {
+            color: #3b82f6 !important;
+            font-size: 1.3rem !important;
+        }
+
+        [data-theme="light"] .school-name-badge {
+            color: #2563eb !important;
+            background: rgba(37, 99, 235, 0.12) !important;
+            border-color: rgba(37, 99, 235, 0.3) !important;
+        }
+
+        [data-theme="light"] .school-name-badge i {
+            color: #2563eb !important;
+        }
+
+        [data-theme="dark"] .school-name-badge,
+        :not([data-theme="light"]) .school-name-badge {
+            color: #60a5fa !important;
+            background: rgba(96, 165, 250, 0.12) !important;
+            border-color: rgba(96, 165, 250, 0.3) !important;
+        }
+
+        [data-theme="dark"] .school-name-badge i,
+        :not([data-theme="light"]) .school-name-badge i {
+            color: #60a5fa !important;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 15px 10px; }
+            .control-luxury { flex-direction: column; margin: 15px; padding: 20px; align-items: stretch; }
+            .stats-container { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+            .stat-chip { padding: 10px; min-width: unset; flex-direction: column; gap: 6px; text-align: center; }
+            .students-grid { grid-template-columns: 1fr; padding: 0 15px 30px; gap: 16px; }
+            .header-modern h1 { font-size: 1.6rem; }
+            .install-pwa-btn { bottom: 10px; right: 10px; padding: 8px 16px; font-size: 0.75rem; }
+            .ranking-panel { margin: 15px; }
+            .action-buttons { gap: 4px; }
+            .btn-action { font-size: 0.6rem; padding: 4px 6px; min-width: 45px; }
+            .school-name-badge { font-size: 1rem !important; padding: 4px 14px !important; }
+            .school-name-badge i { font-size: 1rem !important; }
+            
+            .header-modern .theme-toggle-btn span { display: none; }
+            .header-modern .theme-toggle-btn { padding: 8px 12px; font-size: 1rem; }
+            .lock-theme-toggle span { display: none; }
+            .lock-theme-toggle { padding: 8px 12px; font-size: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container { grid-template-columns: 1fr 1fr; }
+            .stat-chip { padding: 8px; flex-direction: row; }
+            .stat-number { font-size: 1rem; }
+            .control-luxury { padding: 12px; gap: 12px; }
+        }
+
+        .header-modern > div > div:first-child {
+            align-items: flex-end !important;
+            width: 100% !important;
+        }
+
+        .header-modern > div > div:first-child h1 {
+            width: 100% !important;
+            text-align: right !important;
+        }
+
+        .header-modern > div > div:first-child > div {
+            margin-left: auto !important;
+            margin-right: 0 !important;
+            display: inline-block !important;
+            float: none !important;
+            text-align: right !important;
+        }
+    </style>
+</head>
+<body>
+
+<button id="installBtn" class="install-pwa-btn">
+    <i class="fa-solid fa-download"></i> تثبيت التطبيق <i class="fa-solid fa-mobile-screen-button"></i>
+</button>
+
+<div class="lock-screen-overlay" id="lockScreen">
+<div class="lock-card">
+    <div class="lock-icon-container">
+        <i class="fa-solid fa-shield-halved" id="lockShieldIcon"></i>
+    </div>
+    <h2>نظام الغياب الذكي</h2>
+    
+    <div style="color: #3b82f6 !important; font-size: 2rem !important; font-weight: 800 !important; margin-bottom: 10px; background: rgba(59,130,246,0.15) !important; padding: 12px 30px !important; border-radius: 12px !important; display: inline-block; border: 2px solid rgba(59,130,246,0.4) !important; box-shadow: 0 4px 15px rgba(59,130,246,0.15) !important;">
+        <i class="fa-solid fa-school" style="color: #3b82f6 !important; font-size: 2rem !important;"></i> 
+        <span style="color: #3b82f6 !important; font-size: 2rem !important; font-weight: 800 !important;">مدرسة/ النهضة السوفعي</span>
+    </div>
+    
+    <p style="margin-top: 6px;">يرجى إدخال رمز الأمان للوصول إلى لوحة التحكم</p>
+        
+        <div class="lock-date-container">
+            <div class="lock-date-item hijri" id="lockHijriDate">
+                <i class="fa-solid fa-moon"></i> جاري حساب التاريخ الهجري...
+            </div>
+            <div class="lock-date-item gregorian" id="lockGregorianDate">
+                <i class="fa-solid fa-calendar-days"></i> جاري حساب التاريخ الميلادي...
+            </div>
+        </div>
+        
+        <div class="pin-input-group">
+            <input type="password" id="pinField" class="pin-input" placeholder="••••" maxlength="8" oninput="verifyPin()" autocomplete="off">
+        </div>
+
+        <button class="btn-settings-lock" onclick="toggleChangePinPanel()">
+            <i class="fa-solid fa-key"></i> تعديل رمز الدخول
+        </button>
+
+        <div class="change-pin-panel" id="changePinPanel">
+            <input type="password" id="oldPinField" class="pin-input" placeholder="الرمز الحالي" maxlength="8" style="margin-bottom:12px;">
+            <input type="password" id="newPinField" class="pin-input" placeholder="الرمز الجديد" maxlength="8">
+            <button class="btn-gold-glow" onclick="saveNewPin()" style="width:100%; justify-content:center; margin-top:10px; padding:10px;">
+                <i class="fa-solid fa-floppy-disk"></i> حفظ الرمز الجديد
+            </button>
+        </div>
+
+        <button class="lock-theme-toggle" onclick="toggleTheme()" id="lockThemeToggle" style="color: #f8fafc !important; background: rgba(255,255,255,0.08) !important; border: 1px solid rgba(255,255,255,0.15) !important; border-radius: 50px !important; padding: 8px 18px !important; cursor: pointer !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; font-family: 'Tajawal', sans-serif !important; font-size: 0.9rem !important; font-weight: 600 !important; transition: all 0.3s ease !important; margin-top: 10px !important;">
+            <i class="fa-solid fa-moon" id="lockThemeIcon" style="color: #f8fafc !important;"></i>
+            <span id="lockThemeLabel" style="color: #f8fafc !important; display: inline !important;">وضع ليلي</span>
+        </button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="glass-main-card">
+        
+        <div id="networkStatus" class="network-status-bar">
+            <i class="fa-solid fa-wifi"></i> النظام متصل سحابياً بالإنترنت - المزامنة المباشرة نشطة
+        </div>
+    <div class="header-modern" style="text-align: right; padding: 30px;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+
+        <div style="display: flex; align-items: center; order: 2;">
+            <button onclick="toggleTheme()" id="themeToggle" style="color: #f8fafc !important; background: rgba(255,255,255,0.08) !important; border: 1px solid rgba(255,255,255,0.15) !important; border-radius: 50px !important; padding: 8px 16px !important; cursor: pointer !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; font-family: 'Tajawal', sans-serif !important; font-size: 0.85rem !important; font-weight: 600 !important; transition: all 0.3s ease !important;">
+                <i class="fa-solid fa-moon" id="themeIcon" style="color: #f8fafc !important;"></i>
+                <span id="themeLabel" style="color: #f8fafc !important; display: inline !important;">وضع ليلي</span>
+            </button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 1; order: 1;">
+
+            <h1 style="margin: 0; text-align: right; width: 100%; font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">
+                <i class="fa-solid fa-id-card-clip" style="color: #caa14a; -webkit-text-fill-color: initial; font-size: 1.4rem;"></i> نظام الغياب الذكي
+            </h1>
+
+            <div style="color: #3b82f6 !important; font-size: 1rem !important; font-weight: 700 !important; background: rgba(59,130,246,0.12) !important; padding: 4px 14px !important; border-radius: 8px !important; display: inline-block !important; border: 2px solid rgba(59,130,246,0.3) !important; box-shadow: 0 2px 8px rgba(59,130,246,0.1) !important; white-space: nowrap !important; text-align: right !important;">
+                <i class="fa-solid fa-school" style="color: #3b82f6 !important; font-size: 1rem !important;"></i> 
+                <span style="color: #3b82f6 !important; font-size: 1rem !important; font-weight: 700 !important;">مدرسة/ النهضة السوفعي</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+        </div>
+
+        <div id="syncBanner">
+            <span style="color: var(--warning); font-weight: 600;">
+                <i class="fa-solid fa-cloud-arrow-up fa-bounce"></i> توجد بيانات مسجلة بدون نت جاهزة للرفع سحابياً!
+            </span>
+            <button class="btn-gold-glow" onclick="syncLocalDataToServer()" style="padding: 8px 16px; font-size: 0.85rem;">
+                <i class="fa-solid fa-cloud-sun"></i> مزامنة الآن
+            </button>
+        </div>
+        
+        <div style="padding: 0 30px 10px 30px; display: flex; justify-content: flex-start;">
+            <button onclick="lockSystemManually()" style="background: linear-gradient(135deg, #ef4444, #dc2626); border: none; padding: 12px 28px; border-radius: 12px; font-weight: bold; font-size: 0.95rem; color: white; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-family: 'Tajawal', sans-serif; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); transition: all 0.3s ease;">
+                <i class="fa-solid fa-lock"></i> 🔒 قفل النظام
+            </button>
+        </div>
+
+        <div style="padding: 0 30px 20px 30px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <input type="text" id="searchInput" class="custom-select" placeholder="🔍 ابحث عن طالب في جميع الفصول ..." style="flex:1; min-width:200px; padding:12px 20px; border-radius:12px; background:var(--search-bg); border:1px solid var(--search-border); color:var(--text-light);" oninput="searchAllStudents()">
+            <button onclick="searchAllStudents()" class="btn-gold-glow" style="padding:12px 24px;">
+                <i class="fa-solid fa-search"></i> بحث
+            </button>
+            <button onclick="clearSearch()" style="background:rgba(255,255,255,0.05); border:1px solid var(--chip-border); padding:12px 20px; border-radius:12px; color:var(--text-muted); cursor:pointer;">
+                <i class="fa-solid fa-times"></i> إلغاء
+            </button>
+        </div>
+        
+        <div style="display: flex; gap: 6px; flex-wrap: nowrap; padding: 0 30px 15px 30px; overflow-x: auto;">
+
+<button onclick="window.open('https://script.google.com/macros/s/AKfycbwq5fEcz9AyALYRPLcclnV8zdlwv6h8b9ERyCWeskI95QisSVgI0d-0l4F9emJwpqnjeQ/exec', '_blank')" 
+        style="
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.35);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            letter-spacing: 0.5px;
+            width: 100%;
+            max-width: 280px;
+        "
+        onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(118, 75, 162, 0.5)';"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(118, 75, 162, 0.35)';"
+        onmousedown="this.style.transform='scale(0.97)';"
+        onmouseup="this.style.transform='translateY(-3px)';">
+    <i class="fa-solid fa-certificate" style="font-size: 1.2rem; color: #fbbf24;"></i>
+    <span>🏆 طباعة الشهادات</span>
+</button>
+
+            <button onclick="syncFromCloud()"
+                style="background: linear-gradient(135deg, #38bdf8, #2563eb); border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 10px; color: white; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: 0.3s; white-space: nowrap; flex-shrink: 0;">
+                <i class="fa-solid fa-cloud-download-alt"></i> استرجاع من السحابة
+            </button>
+
+            <button onclick="printCurrentClass()"
+                style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 10px; color: white; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: 0.3s; white-space: nowrap; flex-shrink: 0;">
+                <i class="fa-solid fa-print"></i> طباعة الفصل
+            </button>
+
+            <button onclick="printAllClasses()"
+                style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 10px; color: white; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: 0.3s; white-space: nowrap; flex-shrink: 0;">
+                <i class="fa-solid fa-print"></i> طباعة جميع الفصول
+            </button>
+
+            <button onclick="generateWarningMessage()"
+                style="background: linear-gradient(135deg, #ef4444, #b91c1c); border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 10px; color: white; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: 0.3s; white-space: nowrap; flex-shrink: 0;">
+                <i class="fa-solid fa-triangle-exclamation"></i> إنذار الفصل
+            </button>
+
+            <button onclick="showMonthlyReport()"
+                style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 10px; color: white; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: 0.3s; white-space: nowrap; flex-shrink: 0;">
+                <i class="fa-solid fa-calendar-alt"></i> تقرير شهري
+            </button>
+
+        </div>
+
+        <div class="control-luxury" style="clear:both;">
+            <div class="class-selector">
+                <label><i class="fa-solid fa-graduation-cap"></i> الفصل الدراسي الحالي</label>
+                <select id="classSelect" class="custom-select" onchange="loadStudents()">
+                    <option value="">📌 اختر الصف الدراسي المعني</option>
+                </select>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-chip">
+                    <div class="stat-icon"><i class="fa-solid fa-calendar-day"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-number" id="todayDate">--/--</span>
+                        <span class="stat-label-modern">اليوم</span>
+                    </div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-number" id="totalStudents">0</span>
+                        <span class="stat-label-modern">المقيدين</span>
+                    </div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-icon danger-mode"><i class="fa-solid fa-user-slash"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-number" id="totalAbsent" style="color: var(--danger);">0</span>
+                        <span class="stat-label-modern">الغائبين</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-gold-glow" onclick="forceReloadClasses()">
+                <i class="fa-solid fa-arrows-rotate"></i> تحديث السحابة
+            </button>
+        </div>
+
+        <div class="ranking-panel">
+            <button id="toggleRankingBtn" class="btn-gold-glow" style="width: 100%; margin-bottom: 15px;">
+                <i class="fa-solid fa-chart-simple"></i> عرض سجل الغيابات (مرتب حسب الأكثر غياباً)
+            </button>
+            
+            <div id="absenceRankingPanel" style="display: none;">
+                <div class="ranking-container">
+                    <h3 style="margin-bottom: 20px; color: var(--gold-solid);">
+                        <i class="fa-solid fa-trophy"></i> ترتيب الطلاب حسب عدد الغيابات
+                    </h3>
+                    <div id="rankingList" style="max-height: 400px; overflow-y: auto;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="studentsContainer">
+            <div class="empty-state">
+                <i class="fa-solid fa-folder-open"></i>
+                <p>يرجى تحديد الفصل الدراسي ليتم عرض قوائم الطلاب فوراً</p>
+            </div>
+        </div>
+
+        <div class="footer-elegant">
+            <span>القائد التربوي: <strong>عبده احمد العامري</strong> | التصفية الذكية والمحسنة للفصل المختار حصرياً نشطة الآن أوفلاين</span>
+            <div style="margin-top: 12px; font-size: 0.85rem; font-weight: 700; background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block;">
+                <i class="fa-solid fa-code"></i> برمجة وتطوير: نصر العامري
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ⚠️ ⚠️ ⚠️ ضع رابط API الخاص بك هنا ⚠️ ⚠️ ⚠️
+const API_URL = "https://script.google.com/macros/s/AKfycbwRsGFnQW_IrGpN8pxt5c9QkoZBjIbZSv7zB2mCmCHg6U0pAe9yg2T77-_xM8lO_Qsy/exec";
+    
+    let allStudentsRaw = [];       
+    let currentClassStudents = []; 
+    let absenceMap = {};           
+    let isInitialLoad = true;     
+    
+    const PRINCIPAL = "ذ/ عبده احمد العامري";
+    const MAX_ABSENCE_WARNING = 7;
+    
+    const MONTHLY_STORAGE_KEY = 'monthly_absence_data';
+
+    // ============================================
+    // 🌓 نظام الوضع الليلي/النهاري
+    // ============================================
+
+    function toggleTheme() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        if (newTheme === 'light') {
+            html.setAttribute('data-theme', 'light');
+        } else {
+            html.removeAttribute('data-theme');
+        }
+        
+        localStorage.setItem('theme_preference', newTheme);
+        
+        updateThemeUI(newTheme);
+        updateLockThemeUI(newTheme);
+        
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.content = newTheme === 'light' ? '#f1f5f9' : '#0f172a';
+        }
+    }
+
+    function updateThemeUI(theme) {
+        const icon = document.getElementById('themeIcon');
+        const label = document.getElementById('themeLabel');
+        const toggleBtn = document.getElementById('themeToggle');
+        
+        if (theme === 'light') {
+            icon.className = 'fa-solid fa-sun';
+            label.textContent = 'وضع نهاري';
+            toggleBtn.style.borderColor = 'rgba(0,0,0,0.1)';
+            toggleBtn.style.color = '#0f172a';
+        } else {
+            icon.className = 'fa-solid fa-moon';
+            label.textContent = 'وضع ليلي';
+            toggleBtn.style.borderColor = 'rgba(255,255,255,0.1)';
+            toggleBtn.style.color = '#f8fafc';
+        }
+    }
+
+    function updateLockThemeUI(theme) {
+        const icon = document.getElementById('lockThemeIcon');
+        const label = document.getElementById('lockThemeLabel');
+        const toggleBtn = document.getElementById('lockThemeToggle');
+        
+        if (icon && label && toggleBtn) {
+            if (theme === 'light') {
+                icon.className = 'fa-solid fa-sun';
+                label.textContent = 'وضع نهاري';
+                toggleBtn.style.borderColor = 'rgba(0,0,0,0.1)';
+                toggleBtn.style.color = '#0f172a';
+            } else {
+                icon.className = 'fa-solid fa-moon';
+                label.textContent = 'وضع ليلي';
+                toggleBtn.style.borderColor = 'rgba(255,255,255,0.1)';
+                toggleBtn.style.color = '#f8fafc';
+            }
+        }
+    }
+
+    function loadThemePreference() {
+        const savedTheme = localStorage.getItem('theme_preference');
+        const theme = savedTheme === 'light' ? 'light' : 'dark';
+        
+        if (theme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        
+        updateThemeUI(theme);
+        updateLockThemeUI(theme);
+        
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.content = theme === 'light' ? '#f1f5f9' : '#0f172a';
+        }
+    }
+
+    // --- نظام PWA والتثبيت ---
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = 'flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast("تم تثبيت التطبيق بنجاح على جهازك 🎉");
+                installBtn.style.display = 'none';
+            }
+            deferredPrompt = null;
+        }
+    });
+
+    window.addEventListener('appinstalled', () => {
+        showToast("شكراً لتثبيت تطبيق نظام الغياب الذكي!");
+        installBtn.style.display = 'none';
+        deferredPrompt = null;
+    });
+
+    // --- نظام حماية الدخول والأمان (PIN LOCK SYSTEM) ---
+    const DEFAULT_PIN = "1111";
+    
+    function getSavedPin() {
+        return localStorage.getItem("system_security_pin") || DEFAULT_PIN;
+    }
+
+    function verifyPin() {
+        const inputField = document.getElementById('pinField');
+        const overlay = document.getElementById('lockScreen');
+        const shieldIcon = document.getElementById('lockShieldIcon');
+        const currentPin = getSavedPin();
+
+        if (inputField.value === currentPin) {
+            shieldIcon.className = "fa-solid fa-shield-cat fa-bounce";
+            shieldIcon.style.color = "var(--success)";
+            showToast("تم التحقق من رمز الأمان بنجاح. أهلاً بك!");
+            
+            setTimeout(() => {
+                overlay.style.opacity = "0";
+                overlay.style.pointerEvents = "none";
+                inputField.blur();
+            }, 400);
+        } else if (inputField.value.length >= currentPin.length) {
+            shieldIcon.className = "fa-solid fa-circle-xmark";
+            shieldIcon.style.color = "var(--danger)";
+            setTimeout(() => {
+                inputField.value = "";
+                shieldIcon.className = "fa-solid fa-shield-halved";
+                shieldIcon.style.color = "var(--gold-solid)";
+            }, 600);
+        }
+    }
+
+    function toggleChangePinPanel() {
+        const panel = document.getElementById('changePinPanel');
+        panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function saveNewPin() {
+        const oldPin = document.getElementById('oldPinField').value;
+        const newPin = document.getElementById('newPinField').value;
+        const currentPin = getSavedPin();
+
+        if (oldPin !== currentPin) {
+            showToast("الرمز الحالي غير صحيح!", true);
+            return;
+        }
+
+        if (newPin.length < 4) {
+            showToast("يجب أن لا يقل الرمز الجديد عن 4 أرقام", true);
+            return;
+        }
+
+        localStorage.setItem("system_security_pin", newPin);
+        showToast("تم تحديث رمز الأمان بنجاح!");
+        document.getElementById('oldPinField').value = "";
+        document.getElementById('newPinField').value = "";
+        toggleChangePinPanel();
+    }
+
+    function lockSystemManually() {
+        const overlay = document.getElementById('lockScreen');
+        document.getElementById('pinField').value = "";
+        document.getElementById('lockShieldIcon').className = "fa-solid fa-shield-halved";
+        document.getElementById('lockShieldIcon').style.color = "var(--gold-solid)";
+        overlay.style.opacity = "1";
+        overlay.style.pointerEvents = "auto";
+        showToast("تم قفل لوحة التحكم");
+        updateLockScreenDates(); 
+    }
+
+    function updateLockScreenDates() {
+        const now = new Date();
+        
+        const gregorianOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const gregorianStr = now.toLocaleDateString('ar-EG', gregorianOptions);
+        document.getElementById('lockGregorianDate').innerHTML = `<i class="fa-solid fa-calendar-days"></i> ${gregorianStr}`;
+        
+        try {
+            const hijriOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            const hijriStr = new Intl.DateTimeFormat('ar-TN-u-ca-islamic', hijriOptions).format(now);
+            document.getElementById('lockHijriDate').innerHTML = `<i class="fa-solid fa-moon"></i> ${hijriStr}`;
+        } catch (e) {
+            const fallbackHijri = now.toLocaleDateString('ar-SA-u-ca-islamic', {year:'numeric', month:'long', day:'numeric'});
+            document.getElementById('lockHijriDate').innerHTML = `<i class="fa-solid fa-moon"></i> ${fallbackHijri}`;
+        }
+    }
+
+    function updateNetworkUI() {
+        const bar = document.getElementById('networkStatus');
+        if (navigator.onLine) {
+            bar.className = "network-status-bar";
+            bar.innerHTML = `<i class="fa-solid fa-wifi"></i> النظام متصل سحابياً بالإنترنت - المزامنة المباشرة نشطة`;
+            checkPendingSync();
+        } else {
+            bar.className = "network-status-bar offline";
+            bar.innerHTML = `<i class="fa-solid fa-wifi-slash"></i> وضع الأوفلاين نشط - النظام يعمل بالكامل محلياً وبأمان`;
+        }
+    }
+    window.addEventListener('online', updateNetworkUI);
+    window.addEventListener('offline', updateNetworkUI);
+    
+    function showToast(msg, isError = false) {
+        let existing = document.querySelector('.toast-notify');
+        if(existing) existing.remove();
+        const toast = document.createElement('div');
+        toast.className = 'toast-notify';
+        toast.style.borderRight = isError ? '4px solid var(--danger)' : '4px solid var(--gold-solid)';
+        toast.innerHTML = isError ? `<i class="fa-solid fa-circle-exclamation" style="color:var(--danger)"></i> ${msg}` : `<i class="fa-solid fa-circle-check" style="color:var(--success)"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2800);
+    }
+    
+    function updateLocalAbsence() {
+        localStorage.setItem("smartAbsenceSystem", JSON.stringify(absenceMap));
+    }
+    
+    function loadAbsenceFromStorage() {
+        const stored = localStorage.getItem("smartAbsenceSystem");
+        if (stored) {
+            absenceMap = JSON.parse(stored);
+            for (const [id, data] of Object.entries(absenceMap)) {
+                if (typeof data === 'number') {
+                    absenceMap[id] = {
+                        total: data,
+                        withPermit: 0,
+                        withoutPermit: data
+                    };
+                }
+            }
+        } else {
+            absenceMap = {};
+        }
+    }
+    
+    // ============================================
+    // 📝 نظام الغيابات المتطور (برخصة / بدون رخصة)
+    // ============================================
+
+    function getStudentAbsence(studentId) {
+        const data = absenceMap[studentId];
+        if (!data) return { total: 0, withPermit: 0, withoutPermit: 0 };
+        return data;
+    }
+
+    // ============================================
+    // 📊 نظام التقارير الشهرية
+    // ============================================
+
+    function saveMonthlyAbsence(studentId, studentName, grade, date, type) {
+        const monthKey = date.substring(0, 7);
+        let monthlyData = JSON.parse(localStorage.getItem(MONTHLY_STORAGE_KEY) || '{}');
+        
+        if (!monthlyData[monthKey]) {
+            monthlyData[monthKey] = {};
+        }
+        
+        if (!monthlyData[monthKey][studentId]) {
+            monthlyData[monthKey][studentId] = {
+                name: studentName,
+                grade: grade,
+                days: {},
+                total: 0,
+                withPermit: 0,
+                withoutPermit: 0
+            };
+        }
+        
+        const dayKey = date;
+        if (!monthlyData[monthKey][studentId].days[dayKey]) {
+            monthlyData[monthKey][studentId].days[dayKey] = {
+                type: type,
+                date: date
+            };
+            monthlyData[monthKey][studentId].total += 1;
+            if (type === 'withPermit') {
+                monthlyData[monthKey][studentId].withPermit += 1;
+            } else {
+                monthlyData[monthKey][studentId].withoutPermit += 1;
+            }
+        }
+        
+        localStorage.setItem(MONTHLY_STORAGE_KEY, JSON.stringify(monthlyData));
+    }
+
+    function addAbsence(studentId, type) {
+        if (!absenceMap[studentId]) {
+            absenceMap[studentId] = { total: 0, withPermit: 0, withoutPermit: 0 };
+        }
+        
+        if (type === 'withPermit') {
+            absenceMap[studentId].withPermit += 1;
+        } else {
+            absenceMap[studentId].withoutPermit += 1;
+        }
+        absenceMap[studentId].total += 1;
+        
+        updateLocalAbsence();
+        queueOfflineSync(studentId);
+        
+        const student = currentClassStudents.find(s => s.id === studentId);
+        if (student) {
+            const today = new Date().toISOString().split('T')[0];
+            const grade = document.getElementById('classSelect').value || 'غير محدد';
+            saveMonthlyAbsence(studentId, student.name, grade, today, type);
+        }
+    }
+
+    function showMonthlyReport() {
+        const overlay = document.createElement('div');
+        overlay.id = 'monthlyReportOverlay';
+        overlay.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        `;
+
+        const dialog = document.createElement('div');
+        dialog.style.cssText = `
+            background: var(--panel-glass);
+            border: 2px solid var(--gold-solid);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 1100px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            direction: rtl;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-light);
+        `;
+
+        const monthlyData = JSON.parse(localStorage.getItem(MONTHLY_STORAGE_KEY) || '{}');
+        const availableMonths = Object.keys(monthlyData).sort().reverse();
+        
+        let monthOptions = '';
+        const currentMonth = new Date().toISOString().substring(0, 7);
+        availableMonths.forEach(month => {
+            const monthName = new Date(month + '-01').toLocaleDateString('ar-EG', { 
+                year: 'numeric', 
+                month: 'long' 
+            });
+            const selected = month === currentMonth ? 'selected' : '';
+            monthOptions += `<option value="${month}" ${selected}>${monthName}</option>`;
+        });
+
+        const grades = getAllGrades();
+        let gradeOptions = '<option value="all">جميع الفصول</option>';
+        grades.forEach(g => {
+            gradeOptions += `<option value="${g}">${g}</option>`;
+        });
+
+        dialog.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h2 style="color: var(--gold-solid); font-size: 1.5rem; margin: 0; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-calendar-alt"></i> تقرير الغيابات الشهري
+                </h2>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button onclick="exportMonthlyReport()" style="background: linear-gradient(135deg, #10b981, #059669); border: none; padding: 8px 16px; border-radius: 10px; font-weight: bold; color: white; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: 'Tajawal', sans-serif;">
+                        <i class="fa-solid fa-file-excel"></i> تصدير Excel
+                    </button>
+                    <button onclick="printMonthlyReport()" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); border: none; padding: 8px 16px; border-radius: 10px; font-weight: bold; color: white; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: 'Tajawal', sans-serif;">
+                        <i class="fa-solid fa-print"></i> طباعة
+                    </button>
+                    <button onclick="closeMonthlyReport()" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 10px; font-weight: bold; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: 'Tajawal', sans-serif;">
+                        <i class="fa-solid fa-times"></i> إغلاق
+                    </button>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                <select id="monthSelector" class="custom-select" style="flex:1; min-width:200px;" onchange="loadMonthlyReport()">
+                    ${monthOptions || '<option value="">لا توجد بيانات شهرية</option>'}
+                </select>
+                <select id="gradeFilter" class="custom-select" style="flex:1; min-width:150px;" onchange="loadMonthlyReport()">
+                    ${gradeOptions}
+                </select>
+                <input type="text" id="studentSearchMonth" class="custom-select" placeholder="🔍 بحث عن طالب..." style="flex:1; min-width:150px;" oninput="loadMonthlyReport()">
+            </div>
+
+            <div id="monthlyReportContent">
+                <div style="text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                    <i class="fa-solid fa-calendar" style="font-size: 3rem; color: var(--gold-solid); opacity: 0.5; margin-bottom: 16px; display: block;"></i>
+                    <p>اختر شهراً لعرض التقرير الشهري</p>
+                </div>
+            </div>
+        `;
+
+        overlay.appendChild(dialog);
+        document.body.appendChild(overlay);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeMonthlyReport();
+        });
+
+        setTimeout(() => {
+            if (availableMonths.length > 0) {
+                loadMonthlyReport();
+            }
+        }, 100);
+    }
+
+    function getAllGrades() {
+        const grades = new Set();
+        const monthlyData = JSON.parse(localStorage.getItem(MONTHLY_STORAGE_KEY) || '{}');
+        Object.values(monthlyData).forEach(month => {
+            Object.values(month).forEach(student => {
+                if (student.grade) grades.add(student.grade);
+            });
+        });
+        return Array.from(grades).sort();
+    }
+
+    function loadMonthlyReport() {
+        const month = document.getElementById('monthSelector')?.value;
+        const gradeFilter = document.getElementById('gradeFilter')?.value || 'all';
+        const searchInput = document.getElementById('studentSearchMonth');
+        const searchTerm = searchInput?.value?.toLowerCase() || '';
+        
+        if (!month) {
+            const content = document.getElementById('monthlyReportContent');
+            if (content) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                        <i class="fa-solid fa-calendar" style="font-size: 3rem; color: var(--gold-solid); opacity: 0.5; margin-bottom: 16px; display: block;"></i>
+                        <p>الرجاء اختيار شهر لعرض التقرير</p>
+                    </div>
+                `;
+            }
+            return;
+        }
+
+        const monthlyData = JSON.parse(localStorage.getItem(MONTHLY_STORAGE_KEY) || '{}');
+        const monthData = monthlyData[month];
+        
+        const content = document.getElementById('monthlyReportContent');
+        if (!content) return;
+        
+        if (!monthData) {
+            content.innerHTML = `
+                <div style="text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                    <i class="fa-solid fa-folder-open" style="font-size: 3rem; color: var(--gold-solid); opacity: 0.5; margin-bottom: 16px; display: block;"></i>
+                    <p>لا توجد بيانات لهذا الشهر</p>
+                </div>
+            `;
+            return;
+        }
+
+        let students = Object.values(monthData);
+        
+        if (gradeFilter !== 'all') {
+            students = students.filter(s => s.grade === gradeFilter);
+        }
+        
+        if (searchTerm) {
+            students = students.filter(s => s.name.toLowerCase().includes(searchTerm));
+        }
+
+        students.sort((a, b) => b.total - a.total);
+
+        const totalStudents = students.length;
+        const totalAbsences = students.reduce((sum, s) => sum + s.total, 0);
+        const totalWithPermit = students.reduce((sum, s) => sum + s.withPermit, 0);
+        const totalWithoutPermit = students.reduce((sum, s) => sum + s.withoutPermit, 0);
+        const avgAbsence = totalStudents > 0 ? (totalAbsences / totalStudents).toFixed(1) : 0;
+        const monthName = new Date(month + '-01').toLocaleDateString('ar-EG', { 
+            year: 'numeric', 
+            month: 'long' 
+        });
+
+        let html = `
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px;">
+                <div style="text-align: center; background: rgba(202,161,74,0.1); padding: 12px; border-radius: 12px; border: 1px solid var(--gold-solid);">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--gold-solid);">${totalStudents}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">عدد الطلاب</div>
+                </div>
+                <div style="text-align: center; background: rgba(239,68,68,0.1); padding: 12px; border-radius: 12px; border: 1px solid #ef4444;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #ef4444;">${totalAbsences}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">إجمالي الغيابات</div>
+                </div>
+                <div style="text-align: center; background: rgba(16,185,129,0.1); padding: 12px; border-radius: 12px; border: 1px solid #10b981;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #10b981;">${totalWithPermit}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">✅ برخصة</div>
+                </div>
+                <div style="text-align: center; background: rgba(239,68,68,0.1); padding: 12px; border-radius: 12px; border: 1px solid #ef4444;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #ef4444;">${totalWithoutPermit}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">❌ بدون رخصة</div>
+                </div>
+                <div style="text-align: center; background: rgba(59,130,246,0.1); padding: 12px; border-radius: 12px; border: 1px solid #3b82f6;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;">${avgAbsence}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">متوسط الغياب</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="color: var(--text-muted); font-size: 0.9rem;">
+                    <i class="fa-solid fa-users"></i> عرض ${students.length} طالب
+                </div>
+                <div style="color: var(--gold-solid); font-size: 0.9rem;">
+                    <i class="fa-solid fa-calendar-alt"></i> ${monthName}
+                </div>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; direction: rtl; text-align: center; font-size: 0.85rem;">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #caa14a, #b38728); color: #0f172a;">
+                        <th style="padding: 10px; border: 1px solid rgba(0,0,0,0.1);">#</th>
+                        <th style="padding: 10px; border: 1px solid rgba(0,0,0,0.1);">اسم الطالب</th>
+                        <th style="padding: 10px; border: 1px solid rgba(0,0,0,0.1);">الفصل</th>
+                        <th style="padding: 10px; border: 1px solid rgba(0,0,0,0.1);">برخصة</th>
+                        <th style="padding: 10px; border: 1px solid rgba(0,0,0,0.1);">بدون رخصة</th>
+                        <th style="padding: 10px; border: 1px solid rgba(0,0,0,0.1);">الإجمالي</th>
+                        <th style="padding: 10px; border: 1px solid rgba(0,0,0,0.1);">الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        if (students.length === 0) {
+            html += `
+                <tr>
+                    <td colspan="7" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                        <i class="fa-solid fa-search" style="font-size: 2rem; display: block; margin-bottom: 10px;"></i>
+                        لا توجد نتائج مطابقة للبحث
+                    </td>
+                </tr>
+            `;
+        } else {
+            students.forEach((student, index) => {
+                const bgColor = index % 2 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.01)';
+                const isWarning = student.total >= MAX_ABSENCE_WARNING;
+                const status = student.total === 0 ? '✅ ممتاز' : 
+                              student.total < 3 ? '🟡 جيد' : 
+                              student.total < 7 ? '🟠 متوسط' : '🔴 إنذار';
+                const statusColor = student.total === 0 ? '#10b981' : 
+                                   student.total < 3 ? '#f59e0b' : 
+                                   student.total < 7 ? '#f97316' : '#ef4444';
+                
+                html += `
+                    <tr style="background: ${bgColor}; ${isWarning ? 'border-right: 3px solid #ef4444;' : ''}">
+                        <td style="padding: 8px; border: 1px solid rgba(255,255,255,0.05);">${index + 1}</td>
+                        <td style="padding: 8px; border: 1px solid rgba(255,255,255,0.05); font-weight: 600;">${student.name}</td>
+                        <td style="padding: 8px; border: 1px solid rgba(255,255,255,0.05); color: var(--gold-solid);">${student.grade || 'غير محدد'}</td>
+                        <td style="padding: 8px; border: 1px solid rgba(255,255,255,0.05); color: #10b981;">${student.withPermit}</td>
+                        <td style="padding: 8px; border: 1px solid rgba(255,255,255,0.05); color: #ef4444;">${student.withoutPermit}</td>
+                        <td style="padding: 8px; border: 1px solid rgba(255,255,255,0.05); font-weight: bold; color: ${isWarning ? '#ef4444' : 'var(--gold-solid)'};">${student.total}</td>
+                        <td style="padding: 8px; border: 1px solid rgba(255,255,255,0.05); font-weight: bold; color: ${statusColor};">${status}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        html += `
+                </tbody>
+            </table>
+            <div style="margin-top: 15px; text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 10px; border-top: 1px solid rgba(255,255,255,0.05);">
+                تم إنشاء التقرير بتاريخ: ${new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}
+                <br>
+                <span style="color: var(--gold-solid);">🔴 الإنذار: الطلاب الذين تجاوزوا ${MAX_ABSENCE_WARNING} أيام غياب</span>
+            </div>
+        `;
+
+        content.innerHTML = html;
+    }
+
+    function exportMonthlyReport() {
+        const month = document.getElementById('monthSelector')?.value;
+        if (!month) {
+            showToast("⚠️ الرجاء اختيار شهر أولاً", true);
+            return;
+        }
+
+        const monthlyData = JSON.parse(localStorage.getItem(MONTHLY_STORAGE_KEY) || '{}');
+        const monthData = monthlyData[month];
+        
+        if (!monthData) {
+            showToast("⚠️ لا توجد بيانات لهذا الشهر", true);
+            return;
+        }
+
+        const monthName = new Date(month + '-01').toLocaleDateString('ar-EG', { year: 'numeric', month: 'long' });
+        
+        let csv = `تقرير الغيابات الشهري - ${monthName}\n`;
+        csv += `المعرف,اسم الطالب,الفصل,غياب برخصة,غياب بدون رخصة,إجمالي الغيابات,الحالة\n`;
+        
+        Object.values(monthData).forEach(student => {
+            const status = student.total === 0 ? 'ممتاز' : 
+                          student.total < 3 ? 'جيد' : 
+                          student.total < 7 ? 'متوسط' : 'إنذار';
+            const id = student.id || 'N/A';
+            csv += `${id},${student.name},${student.grade || 'غير محدد'},${student.withPermit},${student.withoutPermit},${student.total},${status}\n`;
+        });
+
+        const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `تقرير_غيابات_${month}.csv`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast(`✅ تم تصدير تقرير ${monthName} بنجاح`);
+    }
+
+    function printMonthlyReport() {
+        const month = document.getElementById('monthSelector')?.value;
+        if (!month) {
+            showToast("⚠️ الرجاء اختيار شهر أولاً", true);
+            return;
+        }
+
+        const content = document.getElementById('monthlyReportContent');
+        if (!content) return;
+
+        const printWindow = window.open('', '_blank', 'width=900,height=700');
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html dir="rtl">
+            <head>
+                <meta charset="UTF-8">
+                <title>تقرير الغيابات الشهري</title>
+                <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                <style>
+                    body {
+                        margin: 0;
+                        padding: 30px;
+                        background: #0f172a;
+                        color: #f8fafc;
+                        font-family: 'Tajawal', sans-serif;
+                    }
+                    * {
+                        -webkit-print-color-adjust: exact !important;
+                        print-color-adjust: exact !important;
+                    }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        direction: rtl;
+                        text-align: center;
+                    }
+                    th, td {
+                        padding: 10px;
+                        border: 1px solid #333;
+                    }
+                    th {
+                        background: #caa14a;
+                        color: #0f172a;
+                    }
+                    @media print {
+                        body { padding: 20px; }
+                        .no-print { display: none; }
+                    }
+                    .gold { color: #caa14a; }
+                    .danger { color: #ef4444; }
+                    .success { color: #10b981; }
+                </style>
+            </head>
+            <body>
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h1 style="color: #caa14a;">نظام الغياب الذكي</h1>
+                    <h2 style="color: #94a3b8;">التقرير الشهري</h2>
+                    <p style="color: #94a3b8;">${new Date(month + '-01').toLocaleDateString('ar-EG', { year: 'numeric', month: 'long' })}</p>
+                    <hr style="border-color: #caa14a; margin: 15px 0;">
+                </div>
+                ${content.innerHTML}
+                <div style="margin-top: 20px; text-align: center; color: #94a3b8; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
+                    القائد التربوي: <strong style="color: #caa14a;">ذ/ عبده احمد العامري</strong>
+                    <br>
+                    <i class="fa-solid fa-code"></i> برمجة وتطوير: <strong style="color: #caa14a;">نصر العامري</strong>
+                </div>
+                <script>
+                    setTimeout(() => window.print(), 500);
+                <\/script>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+        showToast("✅ تم فتح نافذة الطباعة");
+    }
+
+    function closeMonthlyReport() {
+        const overlay = document.getElementById('monthlyReportOverlay');
+        if (overlay) {
+            overlay.style.opacity = '0';
+            overlay.style.transition = 'opacity 0.3s ease';
+            setTimeout(() => overlay.remove(), 300);
+        }
+    }
+
+    // ============================================
+    // 📱 باقي دوال النظام
+    // ============================================
+
+    function queueOfflineSync(studentId) {
+        let queue = localStorage.getItem("pending_absent_sync");
+        queue = queue ? JSON.parse(queue) : [];
+        queue.push({ id: studentId, timestamp: new Date().getTime() });
+        localStorage.setItem("pending_absent_sync", JSON.stringify(queue));
+        checkPendingSync();
+    }
+
+    function checkPendingSync() {
+        let queue = localStorage.getItem("pending_absent_sync");
+        queue = queue ? JSON.parse(queue) : [];
+        const banner = document.getElementById('syncBanner');
+        if(queue.length > 0 && navigator.onLine) {
+            banner.style.display = "flex";
+        } else {
+            banner.style.display = "none";
+        }
+    }
+
+    async function syncLocalDataToServer() {
+        if(!navigator.onLine) {
+            showToast("أنت خارج التغطية حالياً، لا يمكن الرفع للسحابة", true);
+            return;
+        }
+        let queue = localStorage.getItem("pending_absent_sync");
+        queue = queue ? JSON.parse(queue) : [];
+        if(queue.length === 0) {
+            showToast("لا توجد بيانات معلقة للمزامنة");
+            return;
+        }
+
+        showToast(`🔄 جاري رفع ${queue.length} حركة معلقة...`);
+        
+        try {
+            await fetch(API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "sync_offline", data: queue })
+            });
+            
+            localStorage.removeItem("pending_absent_sync");
+            checkPendingSync();
+            showToast(`✅ تمت المزامنة السحابية لـ ${queue.length} حركة بنجاح!`);
+        } catch(e) {
+            showToast("⚠️ فشلت المزامنة التلقائية، سيتم الاحتفاظ بالبيانات محلياً بأمان", true);
+        }
+    }
+    
+    function saveTodayAbsence(absentIdsArray) {
+        const todayKey = new Date().toLocaleDateString('en-CA');
+        localStorage.setItem(`absent_${todayKey}`, JSON.stringify(absentIdsArray));
+    }
+    
+    function getAbsenceMessage(studentName, studentId, type) {
+        const data = getStudentAbsence(studentId);
+        const firstName = studentName.split(' ')[0];
+        const today = new Date();
+        const todayStr = today.toLocaleDateString('ar-EG', { 
+            weekday: 'long',
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        
+        return `الاخ ولي امر الطالب ${firstName}\n` +
+               `نحيطكم علماً بأن ابنكم غائب عن المدرسة اليوم ${todayStr} (بدون رخصة).\n` +
+               `إجمالي أيام غيابه: ${data.total} (برخصة: ${data.withPermit}، بدون رخصة: ${data.withoutPermit}).\n` +
+               `يرجى التواصل مع المدرسة لمعرفة أسباب الغياب.\n` +
+               `مدير المدرسة: ${PRINCIPAL}`;
+    }
+    
+    // ============================================
+    // ✅ تسجيل غياب برخصة (بدون إرسال رسالة)
+    // ============================================
+
+    function reportAbsentWithPermit(studentId, studentName, phone) {
+        const selectedGrade = document.getElementById('classSelect').value;
+        
+        addAbsence(studentId, 'withPermit');
+        
+        const currentStd = currentClassStudents.find(s => s.id === studentId);
+        if (currentStd && !currentStd.isAbsentToday) {
+            currentStd.isAbsentToday = true;
+            currentStd.absenceType = 'withPermit';
+            updateTodayAbsentList();
+        }
+        
+        renderStudentsGrid();
+        updateStatsUI();
+        updateAbsenceRanking();
+        
+        const absenceData = {
+            action: "saveAbsence",
+            studentId: studentId,
+            studentName: studentName,
+            grade: selectedGrade,
+            phone: phone,
+            type: 'withPermit'
+        };
+        
+        if (navigator.onLine) {
+            try {
+                fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(absenceData)
+                });
+            } catch(e) {
+                console.log("حفظ محلي (وضع أوفلاين)");
+            }
+        }
+        
+        showToast(`✅ تم تسجيل غياب برخصة لـ ${studentName} (بدون إرسال رسالة)`);
+    }
+
+    function reportAbsentWithoutPermitWhatsapp(studentId, studentName, phone) {
+        const selectedGrade = document.getElementById('classSelect').value;
+        
+        addAbsence(studentId, 'withoutPermit');
+        
+        const currentStd = currentClassStudents.find(s => s.id === studentId);
+        if (currentStd && !currentStd.isAbsentToday) {
+            currentStd.isAbsentToday = true;
+            currentStd.absenceType = 'withoutPermit';
+            updateTodayAbsentList();
+        }
+        
+        renderStudentsGrid();
+        updateStatsUI();
+        updateAbsenceRanking();
+        
+        const absenceData = {
+            action: "saveAbsence",
+            studentId: studentId,
+            studentName: studentName,
+            grade: selectedGrade,
+            phone: phone,
+            type: 'withoutPermit'
+        };
+        
+        if (navigator.onLine) {
+            try {
+                fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(absenceData)
+                });
+            } catch(e) {
+                console.log("حفظ محلي (وضع أوفلاين)");
+            }
+        }
+        
+        const msg = getAbsenceMessage(studentName, studentId, 'withoutPermit');
+        const cleanPhone = phone.replace(/[^0-9+]/g, '');
+        const waPhone = cleanPhone.startsWith('+') ? cleanPhone : `966${cleanPhone.replace(/^0/, '')}`;
+        window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+        
+        showToast(`✅ تم تسجيل غياب بدون رخصة لـ ${studentName} وتم إرسال رسالة واتساب`);
+    }
+
+    function reportAbsentWithoutPermitSms(studentId, studentName, phone) {
+        const selectedGrade = document.getElementById('classSelect').value;
+        
+        addAbsence(studentId, 'withoutPermit');
+        
+        const currentStd = currentClassStudents.find(s => s.id === studentId);
+        if (currentStd && !currentStd.isAbsentToday) {
+            currentStd.isAbsentToday = true;
+            currentStd.absenceType = 'withoutPermit';
+            updateTodayAbsentList();
+        }
+        
+        renderStudentsGrid();
+        updateStatsUI();
+        updateAbsenceRanking();
+        
+        const absenceData = {
+            action: "saveAbsence",
+            studentId: studentId,
+            studentName: studentName,
+            grade: selectedGrade,
+            phone: phone,
+            type: 'withoutPermit'
+        };
+        
+        if (navigator.onLine) {
+            try {
+                fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(absenceData)
+                });
+            } catch(e) {
+                console.log("حفظ محلي (وضع أوفلاين)");
+            }
+        }
+        
+        const msg = getAbsenceMessage(studentName, studentId, 'withoutPermit');
+        const cleanPhone = phone.replace(/[^0-9]/g, '');
+        window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(msg)}`;
+        
+        showToast(`✅ تم تسجيل غياب بدون رخصة لـ ${studentName} وتم إرسال رسالة نصية`);
+    }
+    
+    function reportAbsentWhatsapp(studentId, studentName, phone) {
+        var selectedGrade = document.getElementById('classSelect').value;
+        
+        addAbsence(studentId, 'withoutPermit');
+        
+        var currentStd = currentClassStudents.find(s => s.id === studentId);
+        if(currentStd && !currentStd.isAbsentToday) {
+            currentStd.isAbsentToday = true;
+            currentStd.absenceType = 'withoutPermit';
+            updateTodayAbsentList();
+        }
+        
+        renderStudentsGrid();
+        updateStatsUI();
+        updateAbsenceRanking();
+        
+        var absenceData = {
+            action: "saveAbsence",
+            studentId: studentId,
+            studentName: studentName,
+            grade: selectedGrade,
+            phone: phone,
+            type: 'withoutPermit'
+        };
+        
+        if (navigator.onLine) {
+            try {
+                fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(absenceData)
+                });
+            } catch(e) {
+                console.log("حفظ محلي (وضع أوفلاين)");
+            }
+        }
+        
+        var msg = getAbsenceMessage(studentName, studentId, 'withoutPermit');
+        var cleanPhone = phone.replace(/[^0-9+]/g, '');
+        if(!cleanPhone.startsWith('+')) cleanPhone = cleanPhone.replace(/^0/, '966'); 
+        window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+        
+        showToast(`✅ تم تسجيل غياب ${studentName}`);
+    }
+
+    function reportAbsentSms(studentId, studentName, phone) {
+        var selectedGrade = document.getElementById('classSelect').value;
+        
+        addAbsence(studentId, 'withoutPermit');
+        
+        var currentStd = currentClassStudents.find(s => s.id === studentId);
+        if(currentStd && !currentStd.isAbsentToday) {
+            currentStd.isAbsentToday = true;
+            currentStd.absenceType = 'withoutPermit';
+            updateTodayAbsentList();
+        }
+        
+        renderStudentsGrid();
+        updateStatsUI();
+        updateAbsenceRanking();
+        
+        var absenceData = {
+            action: "saveAbsence",
+            studentId: studentId,
+            studentName: studentName,
+            grade: selectedGrade,
+            phone: phone,
+            type: 'withoutPermit'
+        };
+        
+        if (navigator.onLine) {
+            try {
+                fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(absenceData)
+                });
+            } catch(e) {
+                console.log("حفظ محلي (وضع أوفلاين)");
+            }
+        }
+        
+        var msg = getAbsenceMessage(studentName, studentId, 'withoutPermit');
+        var cleanPhone = phone.replace(/[^0-9]/g, '');
+        window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(msg)}`;
+        
+        showToast(`✅ تم تسجيل غياب ${studentName}`);
+    }
+    
+    function cancelAbsentToday(studentId) {
+        const student = currentClassStudents.find(s => s.id === studentId);
+        if (student && student.isAbsentToday) {
+            student.isAbsentToday = false;
+            updateTodayAbsentList();
+            renderStudentsGrid();
+            updateStatsUI();
+            updateAbsenceRanking();
+            showToast(`✅ تم إلغاء غياب اليوم للطالب ${student.name}`);
+        }
+    }
+    
+    function updateTodayAbsentList() {
+        const absentIds = currentClassStudents.filter(s => s.isAbsentToday).map(s => s.id);
+        saveTodayAbsence(absentIds);
+    }
+    
+    function updateAbsenceRanking() {
+        if (!currentClassStudents.length) {
+            const rankingContainer = document.getElementById('rankingList');
+            if (rankingContainer) {
+                rankingContainer.innerHTML = `<div class="empty-state"><i class="fa-solid fa-chart-simple"></i><p>اختر فصلاً لعرض ترتيب الغيابات</p></div>`;
+            }
+            return;
+        }
+        
+        const ranking = currentClassStudents.map(student => {
+            const data = getStudentAbsence(student.id);
+            return {
+                name: student.name,
+                total: data.total,
+                withPermit: data.withPermit,
+                withoutPermit: data.withoutPermit,
+                id: student.id,
+                isAbsentToday: student.isAbsentToday
+            };
+        }).sort((a, b) => b.total - a.total);
+        
+        const rankingContainer = document.getElementById('rankingList');
+        if (!rankingContainer) return;
+        
+        const maxAbsence = ranking[0]?.total || 1;
+        const totalAbsences = ranking.reduce((sum, s) => sum + s.total, 0);
+        const totalWithPermit = ranking.reduce((sum, s) => sum + s.withPermit, 0);
+        const totalWithoutPermit = ranking.reduce((sum, s) => sum + s.withoutPermit, 0);
+        const avgAbsence = (totalAbsences / ranking.length).toFixed(1);
+        
+        let html = `
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;">
+                <div style="text-align: center; background: rgba(202,161,74,0.1); padding: 10px; border-radius: 12px;">
+                    <div style="font-size: 1.3rem; font-weight: 800;">${totalAbsences}</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">إجمالي الغيابات</div>
+                </div>
+                <div style="text-align: center; background: rgba(16,185,129,0.1); padding: 10px; border-radius: 12px; border: 1px solid rgba(16,185,129,0.2);">
+                    <div style="font-size: 1.3rem; font-weight: 800; color: #10b981;">${totalWithPermit}</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">✅ برخصة</div>
+                </div>
+                <div style="text-align: center; background: rgba(239,68,68,0.1); padding: 10px; border-radius: 12px; border: 1px solid rgba(239,68,68,0.2);">
+                    <div style="font-size: 1.3rem; font-weight: 800; color: #ef4444;">${totalWithoutPermit}</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">❌ بدون رخصة</div>
+                </div>
+                <div style="text-align: center; background: rgba(245,158,11,0.1); padding: 10px; border-radius: 12px; border: 1px solid rgba(245,158,11,0.2);">
+                    <div style="font-size: 1.3rem; font-weight: 800; color: #f59e0b;">${avgAbsence}</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">متوسط الغياب</div>
+                </div>
+            </div>
+        `;
+        
+        ranking.forEach((student, index) => {
+            const percentage = maxAbsence > 0 ? (student.total / maxAbsence) * 100 : 0;
+            const medalIcon = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '📊';
+            const medalColor = index === 0 ? '#FFD700' : index === 1 ? '#C0C0C0' : index === 2 ? '#CD7F32' : 'var(--gold-solid)';
+            
+            html += `
+                <div class="ranking-item" style="border-right-color: ${medalColor};">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 1.3rem;">${medalIcon}</span>
+                            <span style="font-weight: 700; min-width: 35px;">${index + 1}.</span>
+                            <span style="font-weight: 600;">${escapeHtml(student.name)}</span>
+                            ${student.isAbsentToday ? '<span style="background: rgba(239,68,68,0.2); color: #f87171; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem;"><i class="fa-solid fa-circle"></i> غائب اليوم</span>' : ''}
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.1rem; font-weight: 800; color: var(--gold-solid);">${student.total}</span>
+                            <span style="font-size: 0.6rem; color: var(--text-muted);">(برخصة: ${student.withPermit} | بدون: ${student.withoutPermit})</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${percentage}%;"></div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        rankingContainer.innerHTML = html;
+    }
+    
+    function renderAbsenceRanking() {
+        updateAbsenceRanking();
+    }
+    
+    function toggleRankingPanel() {
+        const panel = document.getElementById('absenceRankingPanel');
+        const btn = document.getElementById('toggleRankingBtn');
+        
+        if (panel.style.display === 'none') {
+            renderAbsenceRanking();
+            panel.style.display = 'block';
+            btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> إخفاء سجل الغيابات';
+        } else {
+            panel.style.display = 'none';
+            btn.innerHTML = '<i class="fa-solid fa-chart-simple"></i> عرض سجل الغيابات (مرتب حسب الأكثر غياباً)';
+        }
+    }
+    
+    function renderStudentsGrid() {
+        const container = document.getElementById('studentsContainer');
+        if(!currentClassStudents.length) {
+            container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-users-slash"></i><p>لا توجد بيانات طلاب لهذا الفصل حالياً</p></div>`;
+            return;
+        }
+        
+        let gridHtml = `<div class="students-grid">`;
+        for(let student of currentClassStudents) {
+            const data = getStudentAbsence(student.id);
+            const totalDaysAbs = data.total;
+            const isAbsent = student.isAbsentToday;
+            const isWarning = totalDaysAbs >= MAX_ABSENCE_WARNING;
+            
+            let cardClass = "student-card";
+            if (isAbsent) {
+                cardClass = "student-card absent-bg";
+            } else if (isWarning) {
+                cardClass = "student-card warning-bg";
+            }
+            const selectedGrade = document.getElementById('classSelect').value;
+            
+            gridHtml += `
+                <div class="${cardClass}" style="animation-delay: ${Math.min(0.5, currentClassStudents.indexOf(student)*0.03)}s">
+                    <div class="student-header">
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <div class="student-name-modern">${escapeHtml(student.name)}</div>
+                            ${isWarning ? `<span class="warning-badge"><i class="fa-solid fa-triangle-exclamation"></i> إنذار ${totalDaysAbs}</span>` : ''}
+                        </div>
+                        ${totalDaysAbs > 0 && !isWarning ? `<span class="absence-badge"><i class="fa-solid fa-triangle-exclamation"></i> غياب ${totalDaysAbs}</span>` : ''}
+                    </div>
+                    <div class="phone-chip">
+                        <i class="fa-solid fa-phone"></i> ${student.phone ? student.phone : "غير متوفر"}
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 8px; background: rgba(255,255,255,0.03); padding: 4px 8px; border-radius: 6px; flex-wrap: wrap;">
+                        <span><i class="fa-solid fa-calendar"></i> إجمالي: <strong style="color: var(--gold-solid);">${data.total}</strong></span>
+                        <span><i class="fa-solid fa-check-circle" style="color: #10b981;"></i> برخصة: <strong style="color: #10b981;">${data.withPermit}</strong></span>
+                        <span><i class="fa-solid fa-times-circle" style="color: #ef4444;"></i> بدون: <strong style="color: #ef4444;">${data.withoutPermit}</strong></span>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; margin-bottom: 6px;">
+                        <button onclick="sendChaosSms('${student.id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 6px 8px; border-radius: 8px; font-weight: 700; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; flex:1;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> فوضى
+                        </button>
+                        <button onclick="sendWeaknessSms('${student.id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); padding: 6px 8px; border-radius: 8px; font-weight: 700; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; flex:1;">
+                            <i class="fa-solid fa-book-open"></i> تدني مستوى
+                        </button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
+                        <button onclick="reportAbsentWithPermit('${student.id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%;">
+                            <i class="fa-solid fa-check-circle"></i> ✅ غياب برخصة (بدون إرسال رسالة)
+                        </button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button class="btn-action btn-wa-modern" data-id="${student.id}" data-name="${escapeHtml(student.name)}" data-phone="${student.phone}" style="font-size: 0.6rem; padding: 4px 6px; flex:1; min-width: 50px; background: rgba(37, 211, 102, 0.15); color: #25D366; border: 1px solid rgba(37, 211, 102, 0.2); border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;">
+                            <i class="fa-brands fa-whatsapp"></i> غياب واتس
+                        </button>
+                        <button class="btn-action btn-sms-modern" data-id="${student.id}" data-name="${escapeHtml(student.name)}" data-phone="${student.phone}" style="font-size: 0.6rem; padding: 4px 6px; flex:1; min-width: 50px; background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;">
+                            <i class="fa-solid fa-comment-sms"></i> غياب SMS
+                        </button>
+                        <button onclick="printSingleStudent('${escapeHtml(student.name)}', '${selectedGrade}', '${student.phone || ''}', '${totalDaysAbs}')" 
+                                style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); padding: 4px 6px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 50px;">
+                            <i class="fa-solid fa-print"></i> طباعة
+                        </button>
+                    </div>
+                    
+                    ${student.isAbsentToday ? `
+                    <div style="margin-top: 8px;">
+                        <button class="btn-action btn-cancel-modern" data-id="${student.id}" style="width: 100%; padding: 4px; font-size: 0.7rem;">
+                            <i class="fa-solid fa-trash-can"></i> إلغاء غياب اليوم
+                        </button>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+        gridHtml += `</div>`;
+        container.innerHTML = gridHtml;
+        
+        document.querySelectorAll('.btn-wa-modern').forEach(btn => {
+            btn.addEventListener('click', () => reportAbsentWhatsapp(btn.getAttribute('data-id'), btn.getAttribute('data-name'), btn.getAttribute('data-phone')));
+        });
+        document.querySelectorAll('.btn-sms-modern').forEach(btn => {
+            btn.addEventListener('click', () => reportAbsentSms(btn.getAttribute('data-id'), btn.getAttribute('data-name'), btn.getAttribute('data-phone')));
+        });
+        document.querySelectorAll('.btn-cancel-modern').forEach(btn => {
+            btn.addEventListener('click', () => cancelAbsentToday(btn.getAttribute('data-id')));
+        });
+    }
+    
+    function filterStudents() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        if (!searchTerm.trim()) {
+            renderStudentsGrid();
+            return;
+        }
+        const filtered = currentClassStudents.filter(s => s.name.toLowerCase().includes(searchTerm));
+        renderFilteredStudents(filtered);
+    }
+
+    function renderFilteredStudents(students) {
+        const container = document.getElementById('studentsContainer');
+        if(!students.length) {
+            container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-search"></i><p>لا يوجد طالب مطابق للبحث</p></div>`;
+            return;
+        }
+        
+        let gridHtml = `<div class="students-grid">`;
+        for(let student of students) {
+            const data = getStudentAbsence(student.id);
+            const totalDaysAbs = data.total;
+            const isAbsent = student.isAbsentToday;
+            const isWarning = totalDaysAbs >= MAX_ABSENCE_WARNING;
+            
+            let cardClass = "student-card";
+            if (isAbsent) {
+                cardClass = "student-card absent-bg";
+            } else if (isWarning) {
+                cardClass = "student-card warning-bg";
+            }
+            const selectedGrade = document.getElementById('classSelect').value;
+            
+            gridHtml += `
+                <div class="${cardClass}">
+                    <div class="student-header">
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <div class="student-name-modern">${escapeHtml(student.name)}</div>
+                            ${isWarning ? `<span class="warning-badge"><i class="fa-solid fa-triangle-exclamation"></i> إنذار ${totalDaysAbs}</span>` : ''}
+                        </div>
+                        ${totalDaysAbs > 0 && !isWarning ? `<span class="absence-badge"><i class="fa-solid fa-triangle-exclamation"></i> غياب ${totalDaysAbs}</span>` : ''}
+                    </div>
+                    <div class="phone-chip">
+                        <i class="fa-solid fa-phone"></i> ${student.phone ? student.phone : "غير متوفر"}
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 8px; background: rgba(255,255,255,0.03); padding: 4px 8px; border-radius: 6px; flex-wrap: wrap;">
+                        <span><i class="fa-solid fa-calendar"></i> إجمالي: <strong style="color: var(--gold-solid);">${data.total}</strong></span>
+                        <span><i class="fa-solid fa-check-circle" style="color: #10b981;"></i> برخصة: <strong style="color: #10b981;">${data.withPermit}</strong></span>
+                        <span><i class="fa-solid fa-times-circle" style="color: #ef4444;"></i> بدون: <strong style="color: #ef4444;">${data.withoutPermit}</strong></span>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; margin-bottom: 6px;">
+                        <button onclick="sendChaosSms('${student.id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 6px 8px; border-radius: 8px; font-weight: 700; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; flex:1;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> فوضى
+                        </button>
+                        <button onclick="sendWeaknessSms('${student.id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); padding: 6px 8px; border-radius: 8px; font-weight: 700; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; flex:1;">
+                            <i class="fa-solid fa-book-open"></i> تدني مستوى
+                        </button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
+                        <button onclick="reportAbsentWithPermit('${student.id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 60px; white-space: nowrap;">
+                            <i class="fa-solid fa-check-circle"></i> برخصة
+                        </button>
+                        <button onclick="reportAbsentWithoutPermitWhatsapp('${student.id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(37, 211, 102, 0.2); color: #25D366; border: 1px solid #25D366; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 60px; white-space: nowrap;">
+                            <i class="fa-brands fa-whatsapp"></i> بدون واتس
+                        </button>
+                        <button onclick="reportAbsentWithoutPermitSms('${student.id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(59, 130, 246, 0.2); color: #3b82f6; border: 1px solid #3b82f6; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 60px; white-space: nowrap;">
+                            <i class="fa-solid fa-comment-sms"></i> بدون SMS
+                        </button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button class="btn-action btn-wa-modern" data-id="${student.id}" data-name="${escapeHtml(student.name)}" data-phone="${student.phone}" style="font-size: 0.6rem; padding: 4px 6px; flex:1; min-width: 50px; background: rgba(37, 211, 102, 0.15); color: #25D366; border: 1px solid rgba(37, 211, 102, 0.2); border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;">
+                            <i class="fa-brands fa-whatsapp"></i> غياب واتس
+                        </button>
+                        <button class="btn-action btn-sms-modern" data-id="${student.id}" data-name="${escapeHtml(student.name)}" data-phone="${student.phone}" style="font-size: 0.6rem; padding: 4px 6px; flex:1; min-width: 50px; background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;">
+                            <i class="fa-solid fa-comment-sms"></i> غياب SMS
+                        </button>
+                        <button onclick="printSingleStudent('${escapeHtml(student.name)}', '${selectedGrade}', '${student.phone || ''}', '${totalDaysAbs}')" 
+                                style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); padding: 4px 6px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 50px;">
+                            <i class="fa-solid fa-print"></i> طباعة
+                        </button>
+                    </div>
+                    
+                    ${isAbsent ? `<button class="btn-action btn-cancel-modern" data-id="${student.id}" style="margin-top: 8px; width: 100%;"><i class="fa-solid fa-trash-can"></i> إلغاء غياب اليوم</button>` : ''}
+                </div>
+            `;
+        }
+        gridHtml += `</div>`;
+        container.innerHTML = gridHtml;
+        
+        document.querySelectorAll('.btn-wa-modern').forEach(btn => {
+            btn.addEventListener('click', () => reportAbsentWhatsapp(btn.getAttribute('data-id'), btn.getAttribute('data-name'), btn.getAttribute('data-phone')));
+        });
+        document.querySelectorAll('.btn-sms-modern').forEach(btn => {
+            btn.addEventListener('click', () => reportAbsentSms(btn.getAttribute('data-id'), btn.getAttribute('data-name'), btn.getAttribute('data-phone')));
+        });
+        document.querySelectorAll('.btn-cancel-modern').forEach(btn => {
+            btn.addEventListener('click', () => cancelAbsentToday(btn.getAttribute('data-id')));
+        });
+    }
+    
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[m]));
+    }
+    
+    function updateStatsUI() {
+        document.getElementById('totalStudents').innerText = currentClassStudents.length;
+        document.getElementById('totalAbsent').innerText = currentClassStudents.filter(s => s.isAbsentToday).length;
+        const now = new Date();
+        document.getElementById('todayDate').innerText = now.toLocaleDateString('ar-EG', { day:'numeric', month:'short' });
+    }
+    
+    async function loadClassNames() {
+        const selectEl = document.getElementById('classSelect');
+        const currentSelected = selectEl.value;
+
+        if (!navigator.onLine) {
+            const localRaw = localStorage.getItem("cached_all_students");
+            if (localRaw) {
+                allStudentsRaw = JSON.parse(localRaw);
+                populateGradesDropdown();
+                showToast("وضع الأوفلاين مفعّل. تم تحميل الفصول من الذاكرة المحلية");
+                
+                if (currentSelected) {
+                    selectEl.value = currentSelected;
+                    await loadStudents();
+                }
+            } else {
+                selectEl.innerHTML = '<option>❌ لا يوجد اتصال ولا كاش محلي</option>';
+                showToast("⚠️ لا توجد بيانات محلية", true);
+            }
+            return;
+        }
+
+        try {
+            showToast("🔄 جاري تحميل قائمة الطلاب...");
+            const response = await fetch(API_URL);
+            if (!response.ok) throw new Error("فشل تحميل البيانات");
+            allStudentsRaw = await response.json();
+
+            localStorage.setItem("cached_all_students", JSON.stringify(allStudentsRaw));
+            populateGradesDropdown();
+
+            if (currentSelected) {
+                selectEl.value = currentSelected;
+            }
+
+            if (isInitialLoad) {
+                await fetchAbsencesFromCloud();
+                isInitialLoad = false;
+            }
+
+            showToast("✅ تم تحميل قائمة الطلاب بنجاح");
+            
+            if (currentSelected) {
+                await loadStudents();
+            }
+            
+        } catch (err) {
+            console.error("فشل تحميل البيانات:", err);
+            
+            const localRaw = localStorage.getItem("cached_all_students");
+            if (localRaw) {
+                allStudentsRaw = JSON.parse(localRaw);
+                populateGradesDropdown();
+                showToast("⚠️ تم تحميل البيانات من الذاكرة المحلية (بدون اتصال)");
+                
+                if (currentSelected) {
+                    selectEl.value = currentSelected;
+                    await loadStudents();
+                }
+            } else {
+                selectEl.innerHTML = '<option>❌ لا يوجد اتصال بالإنترنت ولا كاش محلي</option>';
+                showToast("⚠️ فشل تحميل البيانات من السحابة", true);
+            }
+        }
+    }
+
+    function populateGradesDropdown() {
+        const selectEl = document.getElementById('classSelect');
+        const currentSelected = selectEl.value;
+        const gradesSet = new Set();
+        
+        if (Array.isArray(allStudentsRaw)) {
+            allStudentsRaw.forEach(s => { if(s.grade) gradesSet.add(s.grade); });
+        }
+        
+        const classNamesList = Array.from(gradesSet).sort((a, b) => {
+            const order = {
+                "اول اساسي": 1, "ثاني اساسي": 2, "ثالث اساسي": 3,
+                "رابع اساسي": 4, "خامس اساسي": 5, "سادس اساسي": 6,
+                "سابع اساسي": 7, "ثامن اساسي": 8, "تاسع اساسي": 9,
+                "اول ثانوي": 10, "ثاني ثانوي": 11, "ثالث ثانوي": 12
+            };
+            return (order[a] || 99) - (order[b] || 99);
+        });
+        
+        selectEl.innerHTML = '<option value="">📌 اختر الصف الدراسي المعني</option>';
+        classNamesList.forEach(grade => {
+            selectEl.innerHTML += `<option value="${escapeHtml(grade)}">🏢 ${escapeHtml(grade)}</option>`;
+        });
+        
+        if (currentSelected) {
+            selectEl.value = currentSelected;
+        }
+    }
+
+    function forceReloadClasses() {
+        if(!navigator.onLine) {
+            showToast("لا يمكن التحديث السحابي وأنت خارج الشبكة!", true);
+            return;
+        }
+        localStorage.removeItem("cached_all_students");
+        showToast("🔄 جاري إعادة جلب كامل البيانات من السحابة...");
+        loadClassNames();
+    }
+    
+    async function fetchAbsencesFromCloud() {
+        if (!navigator.onLine) {
+            console.log("لا يوجد اتصال، سيتم استخدام البيانات المحلية");
+            return false;
+        }
+        
+        try {
+            showToast("جاري تحميل سجل الغيابات من السحابة...");
+            const response = await fetch(`${API_URL}?action=getAbsences`);
+            if (!response.ok) throw new Error("فشل الاتصال بالسحابة");
+            const cloudAbsences = await response.json();
+            
+            if (cloudAbsences && typeof cloudAbsences === 'object' && !cloudAbsences.error) {
+                let changesCount = 0;
+                for (const [id, count] of Object.entries(cloudAbsences)) {
+                    const localData = getStudentAbsence(id);
+                    if (count > localData.total) {
+                        if (!absenceMap[id]) {
+                            absenceMap[id] = { total: 0, withPermit: 0, withoutPermit: 0 };
+                        }
+                        const diff = count - localData.total;
+                        absenceMap[id].total = count;
+                        absenceMap[id].withoutPermit += diff;
+                        changesCount++;
+                    }
+                }
+                if (changesCount > 0) {
+                    updateLocalAbsence();
+                    showToast(`✅ تم استرجاع ${changesCount} سجل غياب من السحابة بنجاح!`);
+                } else {
+                    showToast("✅ البيانات محدثة بالفعل");
+                }
+                return true;
+            } else {
+                showToast("⚠️ لا توجد بيانات سحابية", true);
+                return false;
+            }
+        } catch (err) {
+            console.error("فشل الاتصال بالسحابة:", err);
+            showToast("⚠️ فشل الاتصال بالسحابة: " + err.message, true);
+            return false;
+        }
+    }
+
+    async function syncFromCloud() {
+        if (!navigator.onLine) {
+            showToast("لا يوجد اتصال بالإنترنت لإتمام الاسترجاع!", true);
+            return;
+        }
+        
+        showToast("🔄 جاري استرجاع البيانات من السحابة...");
+        
+        await loadClassNames();
+        
+        const success = await fetchAbsencesFromCloud();
+        
+        if (success) {
+            const selectedGrade = document.getElementById('classSelect').value;
+            if (selectedGrade) {
+                await loadStudents();
+            } else {
+                updateStatsUI();
+                renderStudentsGrid();
+            }
+            showToast("✅ تم استرجاع جميع البيانات من السحابة بنجاح");
+        } else {
+            showToast("⚠️ لا توجد بيانات سحابية أو فشل الاتصال", true);
+        }
+    }
+    
+    async function loadStudents() {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput && searchInput.value) {
+            searchInput.value = '';
+        }
+        
+        const selectedGrade = document.getElementById('classSelect').value;
+        const container = document.getElementById('studentsContainer');
+        
+        if(!selectedGrade || selectedGrade === "") {
+            container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-folder-open"></i><p>يرجى تحديد الفصل الدراسي ليتم عرض قوائم الطلاب فوراً</p></div>`;
+            currentClassStudents = [];
+            updateStatsUI();
+            updateAbsenceRanking();
+            const rankingPanel = document.getElementById('absenceRankingPanel');
+            if (rankingPanel) rankingPanel.style.display = 'none';
+            const toggleBtn = document.getElementById('toggleRankingBtn');
+            if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-chart-simple"></i> عرض سجل الغيابات (مرتب حسب الأكثر غياباً)';
+            return;
+        }
+        
+        if (navigator.onLine) {
+            await fetchAbsencesFromCloud();
+        }
+        
+        let rawDataToUse = [];
+        if (allStudentsRaw && allStudentsRaw.length > 0) {
+            rawDataToUse = allStudentsRaw;
+        } else {
+            const localRaw = localStorage.getItem("cached_all_students");
+            if (localRaw) {
+                rawDataToUse = JSON.parse(localRaw);
+                allStudentsRaw = rawDataToUse;
+            }
+        }
+
+        const filtered = rawDataToUse.filter(s => s.grade === selectedGrade);
+        
+        const todayAbsentIds = (() => {
+            const todayKey = new Date().toLocaleDateString('en-CA');
+            const stored = localStorage.getItem(`absent_${todayKey}`);
+            return stored ? JSON.parse(stored) : [];
+        })();
+        
+        currentClassStudents = filtered.map((student, idx) => {
+            const uniqueId = `${selectedGrade}_${student.name}`.replace(/\s/g, '');
+            return {
+                id: uniqueId,
+                name: student.name || "طالب مجهول",
+                phone: student.phone || "",
+                isAbsentToday: todayAbsentIds.includes(uniqueId)
+            };
+        });
+        
+        renderStudentsGrid();
+        updateStatsUI();
+        updateAbsenceRanking();
+        
+        if(searchInput) {
+            searchInput.removeEventListener('input', filterStudents);
+            searchInput.addEventListener('input', filterStudents);
+        }
+    }
+    
+    async function init() {
+        loadAbsenceFromStorage();
+
+        const localRaw = localStorage.getItem("cached_all_students");
+        if (localRaw) {
+            try {
+                allStudentsRaw = JSON.parse(localRaw);
+                console.log('✅ تم تحميل البيانات من الذاكرة المحلية');
+                populateGradesDropdown();
+            } catch (e) {
+                console.warn('⚠️ فشل تحميل البيانات المحلية', e);
+            }
+        }
+
+        updateNetworkUI();
+        updateLockScreenDates();
+        loadThemePreference();
+
+        const d = new Date();
+        document.getElementById('todayDate').innerText = d.toLocaleDateString('ar-EG', { day:'numeric', month:'short' });
+
+        await loadClassNames();
+
+        const selectedGrade = document.getElementById('classSelect').value;
+        if (selectedGrade) {
+            await loadStudents();
+        } else {
+            const container = document.getElementById('studentsContainer');
+            if (allStudentsRaw && allStudentsRaw.length > 0) {
+                const firstGrade = allStudentsRaw[0]?.grade;
+                if (firstGrade) {
+                    document.getElementById('classSelect').value = firstGrade;
+                    await loadStudents();
+                }
+            } else {
+                container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-folder-open"></i><p>يرجى تحديد الفصل الدراسي ليتم عرض قوائم الطلاب فوراً</p></div>`;
+            }
+        }
+
+        const toggleBtn = document.getElementById('toggleRankingBtn');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', toggleRankingPanel);
+        }
+
+        setTimeout(() => document.getElementById('pinField').focus(), 300);
+
+        setInterval(() => {
+            if (navigator.onLine) {
+                checkPendingSync();
+            }
+        }, 30000);
+
+        console.log('🚀 نظام الغياب الذكي جاهز');
+        console.log('📊 عدد الطلاب المحملين:', allStudentsRaw.length);
+        console.log('📊 عدد الغيابات المسجلة:', Object.keys(absenceMap).length);
+    }
+    
+    init();
+</script>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            const swCode = `
+                const CACHE_NAME = 'smart-absence-v7-pwa';
+                const ASSETS = [
+                    '/',
+                    location.href,
+                    'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap',
+                    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
+                ];
+
+                self.addEventListener('install', (e) => {
+                    self.skipWaiting();
+                    e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
+                });
+
+                self.addEventListener('fetch', (e) => {
+                    e.respondWith(
+                        caches.match(e.request).then(cachedResponse => {
+                            if (cachedResponse) return cachedResponse;
+                            return fetch(e.request).catch(() => new Response(''));
+                        })
+                    );
+                });
+
+                self.addEventListener('activate', (e) => {
+                    e.waitUntil(
+                        caches.keys().then(keys => Promise.all(
+                            keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+                        ))
+                    );
+                });
+            `;
+            
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swUrl).then(() => {
+                console.log('✅ PWA Service Worker Registered Successfully.');
+            }).catch(err => console.log('❌ Service Worker Registration Failed', err));
+        });
+    }
+    
+    // ============================================
+    // 🔍 البحث العام في جميع الفصول
+    // ============================================
+
+    function searchAllStudents() {
+        const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+        const container = document.getElementById('studentsContainer');
+        
+        if (!searchTerm) {
+            loadStudents();
+            return;
+        }
+        
+        if (!allStudentsRaw || allStudentsRaw.length === 0) {
+            container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-database"></i><p>لا توجد بيانات للبحث</p></div>`;
+            return;
+        }
+        
+        const results = allStudentsRaw.filter(student => 
+            student.name.toLowerCase().includes(searchTerm)
+        );
+        
+        if (results.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fa-solid fa-user-slash"></i>
+                    <p>❌ لا يوجد طالب باسم "<strong>${searchTerm}</strong>"</p>
+                    <p style="font-size:0.8rem; margin-top:5px;">جرب اسم آخر أو تأكد من الكتابة</p>
+                </div>
+            `;
+            document.getElementById('totalStudents').innerText = '0';
+            document.getElementById('totalAbsent').innerText = '0';
+            return;
+        }
+        
+        renderSearchResults(results, searchTerm);
+        
+        document.getElementById('totalStudents').innerText = results.length;
+        const totalAbsent = results.filter(s => {
+            const id = `${s.grade}_${s.name}`.replace(/\s/g, '');
+            const data = getStudentAbsence(id);
+            return data.total > 0;
+        }).length;
+        document.getElementById('totalAbsent').innerText = totalAbsent;
+    }
+
+    function renderSearchResults(results, searchTerm) {
+        const container = document.getElementById('studentsContainer');
+        
+        let html = `
+            <div style="padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="color: var(--gold-solid); font-weight: 700;">
+                    <i class="fa-solid fa-magnifying-glass"></i> نتائج البحث عن "<strong>${searchTerm}</strong>"
+                </div>
+                <div style="color: var(--text-muted); font-size: 0.85rem;">
+                    <i class="fa-solid fa-users"></i> ${results.length} طالب/طلاب
+                </div>
+            </div>
+            <div class="students-grid">
+        `;
+        
+        const sortedResults = results.sort((a, b) => a.grade.localeCompare(b.grade));
+        
+        for (const student of sortedResults) {
+            const id = `${student.grade}_${student.name}`.replace(/\s/g, '');
+            const data = getStudentAbsence(id);
+            const totalDaysAbs = data.total;
+            const isAbsentToday = currentClassStudents.some(s => s.id === id && s.isAbsentToday);
+            const isWarning = totalDaysAbs >= MAX_ABSENCE_WARNING;
+            
+            let cardClass = "student-card";
+            if (isAbsentToday) {
+                cardClass = "student-card absent-bg";
+            } else if (isWarning) {
+                cardClass = "student-card warning-bg";
+            }
+            
+            html += `
+                <div class="${cardClass}">
+                    <div class="student-header">
+                        <div>
+                            <div class="student-name-modern">${escapeHtml(student.name)}</div>
+                            <div style="font-size:0.8rem; color: var(--gold-solid); margin-top:4px;">
+                                <i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(student.grade)}
+                            </div>
+                        </div>
+                        ${isWarning ? `<span class="warning-badge"><i class="fa-solid fa-triangle-exclamation"></i> إنذار ${totalDaysAbs}</span>` : ''}
+                        ${totalDaysAbs > 0 && !isWarning ? `<span class="absence-badge"><i class="fa-solid fa-triangle-exclamation"></i> غياب ${totalDaysAbs}</span>` : ''}
+                    </div>
+                    <div class="phone-chip">
+                        <i class="fa-solid fa-phone"></i> ${student.phone ? student.phone : "غير متوفر"}
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 8px; background: rgba(255,255,255,0.03); padding: 4px 8px; border-radius: 6px; flex-wrap: wrap;">
+                        <span><i class="fa-solid fa-calendar"></i> إجمالي: <strong style="color: var(--gold-solid);">${data.total}</strong></span>
+                        <span><i class="fa-solid fa-check-circle" style="color: #10b981;"></i> برخصة: <strong style="color: #10b981;">${data.withPermit}</strong></span>
+                        <span><i class="fa-solid fa-times-circle" style="color: #ef4444;"></i> بدون: <strong style="color: #ef4444;">${data.withoutPermit}</strong></span>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; margin-bottom: 6px;">
+                        <button onclick="sendChaosSms('${id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 6px 8px; border-radius: 8px; font-weight: 700; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; flex:1;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> فوضى
+                        </button>
+                        <button onclick="sendWeaknessSms('${id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); padding: 6px 8px; border-radius: 8px; font-weight: 700; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; flex:1;">
+                            <i class="fa-solid fa-book-open"></i> تدني مستوى
+                        </button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
+                        <button onclick="reportAbsentWithPermit('${id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 60px; white-space: nowrap;">
+                            <i class="fa-solid fa-check-circle"></i> برخصة
+                        </button>
+                        <button onclick="reportAbsentWithoutPermitWhatsapp('${id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(37, 211, 102, 0.2); color: #25D366; border: 1px solid #25D366; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 60px; white-space: nowrap;">
+                            <i class="fa-brands fa-whatsapp"></i> بدون واتس
+                        </button>
+                        <button onclick="reportAbsentWithoutPermitSms('${id}', '${escapeHtml(student.name)}', '${student.phone}')" 
+                                style="background: rgba(59, 130, 246, 0.2); color: #3b82f6; border: 1px solid #3b82f6; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 60px; white-space: nowrap;">
+                            <i class="fa-solid fa-comment-sms"></i> بدون SMS
+                        </button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button class="btn-action btn-wa-modern" onclick="reportFromSearch('${id}', '${escapeHtml(student.name)}', '${student.phone}', '${student.grade}', 'whatsapp')" style="font-size: 0.6rem; padding: 4px 6px; flex:1; min-width: 50px; background: rgba(37, 211, 102, 0.15); color: #25D366; border: 1px solid rgba(37, 211, 102, 0.2); border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;">
+                            <i class="fa-brands fa-whatsapp"></i> غياب واتس
+                        </button>
+                        <button class="btn-action btn-sms-modern" onclick="reportFromSearch('${id}', '${escapeHtml(student.name)}', '${student.phone}', '${student.grade}', 'sms')" style="font-size: 0.6rem; padding: 4px 6px; flex:1; min-width: 50px; background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;">
+                            <i class="fa-solid fa-comment-sms"></i> غياب SMS
+                        </button>
+                        <button onclick="printSingleStudent('${escapeHtml(student.name)}', '${student.grade}', '${student.phone || ''}', '${totalDaysAbs}')" 
+                                style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); padding: 4px 6px; border-radius: 6px; font-weight: 700; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; flex:1; min-width: 50px;">
+                            <i class="fa-solid fa-print"></i> طباعة
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        html += `</div>`;
+        container.innerHTML = html;
+    }
+
+    function reportFromSearch(studentId, studentName, phone, grade, method) {
+        addAbsence(studentId, 'withoutPermit');
+        
+        queueOfflineSync(studentId);
+        
+        const absenceData = {
+            action: "saveAbsence",
+            studentId: studentId,
+            studentName: studentName,
+            grade: grade,
+            phone: phone,
+            type: 'withoutPermit'
+        };
+        
+        if (navigator.onLine) {
+            try {
+                fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(absenceData)
+                });
+            } catch(e) {
+                console.log("حفظ محلي (وضع أوفلاين)");
+            }
+        }
+        
+        const msg = getAbsenceMessage(studentName, studentId, 'withoutPermit');
+        const cleanPhone = phone.replace(/[^0-9+]/g, '');
+        
+        if (method === 'whatsapp') {
+            const waPhone = cleanPhone.startsWith('+') ? cleanPhone : `966${cleanPhone}`;
+            window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+        } else {
+            window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(msg)}`;
+        }
+        
+        showToast(`✅ تم تسجيل غياب ${studentName}`);
+        searchAllStudents();
+    }
+
+    function clearSearch() {
+        document.getElementById('searchInput').value = '';
+        loadStudents();
+        showToast("تم إلغاء البحث وعرض الفصل المختار");
+    }
+</script>
+
+<script>
+// ============================================
+// ⚠️ إرسال رسالة فوضى عبر رسالة نصية (SMS)
+// ============================================
+function sendChaosSms(studentId, studentName, phone) {
+    if (!phone || phone === '' || phone === 'رقم غير متوفر') {
+        showToast("⚠️ لا يوجد رقم هاتف لهذا الطالب", true);
+        return;
+    }
+
+    const data = getStudentAbsence(studentId);
+    const totalAbsences = data.total;
+
+    const today = new Date();
+    const dateStr = today.toLocaleDateString('ar-EG', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    });
+
+    let msg = `الاخ ولي امر الطالب ${studentName}\n`;
+    msg += `نبلغكم بأن ابنكم قام بفوضى داخل المدرسة اليوم ${dateStr}.\n`;
+    msg += `علماً بأن إجمالي أيام غيابه عن المدرسة بلغ ${totalAbsences} يوماً (برخصة: ${data.withPermit}، بدون رخصة: ${data.withoutPermit}).\n`;
+    msg += `لن يتم قبوله إلا بحضوركم.\n`;
+    msg += `مدير المدرسة: ${PRINCIPAL}`;
+
+    const cleanPhone = phone.replace(/[^0-9]/g, '');
+    
+    window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(msg)}`;
+    showToast(`✅ تم فتح تطبيق الرسائل لإرسال فوضى لـ ${studentName}`);
+}
+
+function sendWeaknessSms(studentId, studentName, phone) {
+    if (!phone || phone === '' || phone === 'رقم غير متوفر') {
+        showToast("⚠️ لا يوجد رقم هاتف لهذا الطالب", true);
+        return;
+    }
+
+    const data = getStudentAbsence(studentId);
+    const totalAbsences = data.total;
+
+    const today = new Date();
+    const dateStr = today.toLocaleDateString('ar-EG', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    });
+
+    let msg = `الاخ ولي امر الطالب ${studentName}\n`;
+    msg += `نحيطكم علماً بأن المستوى الدراسي لابنكم متدني في التحصيل العلمي، وهو مقصر في أداء واجباته المدرسية.\n`;
+    msg += `تاريخ هذا الإشعار: ${dateStr}\n`;
+    msg += `علماً بأن إجمالي أيام غيابه عن المدرسة بلغ ${totalAbsences} يوماً (برخصة: ${data.withPermit}، بدون رخصة: ${data.withoutPermit}).\n`;
+    msg += `نرجو منكم التعاون معنا لتحسين مستواه، علماً بأننا لسنا مسؤولين عن رسوبه في نهاية العام إن استمر على هذا الحال.\n`;
+    msg += `مدير المدرسة: ${PRINCIPAL}`;
+
+    const cleanPhone = phone.replace(/[^0-9]/g, '');
+    
+    window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(msg)}`;
+    showToast(`✅ تم فتح تطبيق الرسائل لإرسال تدني مستوى لـ ${studentName}`);
+}
+
+function printCurrentClass() {
+    const selectedGrade = document.getElementById('classSelect').value;
+    if (!selectedGrade) {
+        showToast("⚠️ يرجى اختيار الفصل أولاً", true);
+        return;
+    }
+
+    if (!currentClassStudents.length) {
+        showToast("⚠️ لا توجد بيانات طلاب لهذا الفصل", true);
+        return;
+    }
+
+    const printContent = generateClassPrintHTML(selectedGrade, currentClassStudents);
+    openPrintWindow(printContent, `طباعة_فصل_${selectedGrade}`);
+}
+
+function printAllClasses() {
+    if (!allStudentsRaw || allStudentsRaw.length === 0) {
+        showToast("⚠️ لا توجد بيانات للطباعة", true);
+        return;
+    }
+
+    const grouped = {};
+    allStudentsRaw.forEach(student => {
+        if (!grouped[student.grade]) grouped[student.grade] = [];
+        const id = `${student.grade}_${student.name}`.replace(/\s/g, '');
+        const data = getStudentAbsence(id);
+        grouped[student.grade].push({
+            name: student.name,
+            phone: student.phone || 'غير متوفر',
+            absences: data.total,
+            withPermit: data.withPermit,
+            withoutPermit: data.withoutPermit,
+            grade: student.grade
+        });
+    });
+
+    let allHTML = `
+        <div style="text-align: center; padding: 20px; background: #0f172a; color: white; font-family: 'Tajawal', sans-serif;">
+            <h1 style="font-size: 2rem; color: #caa14a;">نظام الغياب الذكي</h1>
+            <h2 style="color: #94a3b8;">تقرير شامل لجميع الفصول</h2>
+            <p style="color: #94a3b8;">التاريخ: ${new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p style="color: #caa14a; font-size: 1.1rem;">القائد التربوي: <strong>ذ/ عبده احمد العامري</strong></p>
+            <hr style="border-color: #caa14a; margin: 20px 0;">
+    `;
+
+    const sortedGrades = Object.keys(grouped).sort((a, b) => {
+        const order = {
+            "اول اساسي": 1, "ثاني اساسي": 2, "ثالث اساسي": 3,
+            "رابع اساسي": 4, "خامس اساسي": 5, "سادس اساسي": 6,
+            "سابع اساسي": 7, "ثامن اساسي": 8, "تاسع اساسي": 9,
+            "اول ثانوي": 10, "ثاني ثانوي": 11, "ثالث ثانوي": 12
+        };
+        return (order[a] || 99) - (order[b] || 99);
+    });
+
+    sortedGrades.forEach(grade => {
+        const students = grouped[grade];
+        const totalStudents = students.length;
+        const totalAbsences = students.reduce((sum, s) => sum + s.absences, 0);
+        const totalWithPermit = students.reduce((sum, s) => sum + s.withPermit, 0);
+        const totalWithoutPermit = students.reduce((sum, s) => sum + s.withoutPermit, 0);
+        const avgAbsence = (totalAbsences / totalStudents).toFixed(1);
+
+        allHTML += `
+            <div style="margin: 30px 0; page-break-inside: avoid;">
+                <h3 style="color: #caa14a; font-size: 1.5rem; text-align: right; border-bottom: 2px solid #caa14a; padding-bottom: 10px;">
+                    🏢 ${grade}
+                    <span style="font-size: 0.9rem; color: #94a3b8; margin-right: 15px;">
+                        (${totalStudents} طالب | إجمالي غيابات: ${totalAbsences} | برخصة: ${totalWithPermit} | بدون رخصة: ${totalWithoutPermit} | متوسط: ${avgAbsence})
+                    </span>
+                </h3>
+                <table style="width: 100%; border-collapse: collapse; margin: 15px 0; direction: rtl; text-align: center;">
+                    <thead>
+                        <tr style="background: #caa14a; color: #0f172a;">
+                            <th style="padding: 10px; border: 1px solid #333;">#</th>
+                            <th style="padding: 10px; border: 1px solid #333;">اسم الطالب</th>
+                            <th style="padding: 10px; border: 1px solid #333;">رقم الهاتف</th>
+                            <th style="padding: 10px; border: 1px solid #333;">برخصة</th>
+                            <th style="padding: 10px; border: 1px solid #333;">بدون رخصة</th>
+                            <th style="padding: 10px; border: 1px solid #333;">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+
+        students.sort((a, b) => b.absences - a.absences).forEach((student, index) => {
+            const bgColor = index % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)';
+            allHTML += `
+                <tr style="background: ${bgColor};">
+                    <td style="padding: 8px; border: 1px solid #333;">${index + 1}</td>
+                    <td style="padding: 8px; border: 1px solid #333;">${student.name}</td>
+                    <td style="padding: 8px; border: 1px solid #333;">${student.phone}</td>
+                    <td style="padding: 8px; border: 1px solid #333; color: #10b981;">${student.withPermit}</td>
+                    <td style="padding: 8px; border: 1px solid #333; color: #ef4444;">${student.withoutPermit}</td>
+                    <td style="padding: 8px; border: 1px solid #333; font-weight: bold; color: ${student.absences > 5 ? '#ef4444' : '#caa14a'};">${student.absences}</td>
+                </tr>
+            `;
+        });
+
+        allHTML += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+    });
+
+    allHTML += `
+            <hr style="border-color: #caa14a; margin: 20px 0;">
+            <p style="color: #94a3b8; font-size: 0.8rem;">تم إنشاء التقرير بواسطة نظام الغياب الذكي © ${new Date().getFullYear()}</p>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;">
+                <i class="fa-solid fa-code"></i> برمجة وتطوير: <strong style="color: #caa14a;">نصر العامري</strong>
+            </p>
+        </div>
+    `;
+
+    openPrintWindow(allHTML, 'طباعة_جميع_الفصول');
+}
+
+function printSingleStudent(name, grade, phone, absences) {
+    const printHTML = `
+        <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #0f172a, #1e293b); color: white; font-family: 'Tajawal', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+            <div style="background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(20px); padding: 40px; border-radius: 20px; border: 2px solid #caa14a; max-width: 500px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+                <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #caa14a, #fcf6ba); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #0f172a;">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                </div>
+                
+                <h1 style="color: #caa14a; font-size: 2rem; margin-bottom: 10px;">${name}</h1>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; margin: 15px 0;">
+                    <p style="color: #94a3b8; font-size: 0.9rem;">
+                        <i class="fa-solid fa-graduation-cap"></i> ${grade}
+                    </p>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">
+                        <i class="fa-solid fa-phone"></i> ${phone || 'غير متوفر'}
+                    </p>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">
+                        <i class="fa-solid fa-calendar-day"></i> ${new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    </p>
+                </div>
+
+                <div style="background: rgba(202, 161, 74, 0.1); border: 1px solid #caa14a; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                    <div style="font-size: 3rem; font-weight: 800; color: ${absences > 5 ? '#ef4444' : '#caa14a'};">
+                        ${absences}
+                    </div>
+                    <div style="color: #94a3b8; font-size: 0.9rem;">إجمالي أيام الغياب</div>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <p style="color: #94a3b8; font-size: 0.9rem;">القائد التربوي: <strong style="color: #caa14a;">ذ/ عبده احمد العامري</strong></p>
+                    <p style="color: #6b7280; font-size: 0.7rem; margin-top: 10px;">
+                        <i class="fa-solid fa-qrcode"></i> نظام الغياب الذكي - الإصدار الذهبي
+                    </p>
+                    <p style="color: #6b7280; font-size: 0.8rem; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;">
+                        <i class="fa-solid fa-code"></i> برمجة وتطوير: <strong style="color: #caa14a;">نصر العامري</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    `;
+
+    openPrintWindow(printHTML, `بطاقة_${name}`);
+}
+
+function generateClassPrintHTML(grade, students) {
+    const totalStudents = students.length;
+    const totalAbsences = students.reduce((sum, s) => sum + (getStudentAbsence(s.id).total || 0), 0);
+    const totalWithPermit = students.reduce((sum, s) => sum + (getStudentAbsence(s.id).withPermit || 0), 0);
+    const totalWithoutPermit = students.reduce((sum, s) => sum + (getStudentAbsence(s.id).withoutPermit || 0), 0);
+    const avgAbsence = (totalAbsences / totalStudents).toFixed(1);
+    const mostAbsent = students.sort((a, b) => (getStudentAbsence(b.id).total || 0) - (getStudentAbsence(a.id).total || 0))[0];
+    const mostAbsentCount = mostAbsent ? getStudentAbsence(mostAbsent.id).total || 0 : 0;
+    const warningStudents = students.filter(s => (getStudentAbsence(s.id).total || 0) >= MAX_ABSENCE_WARNING).length;
+
+    let html = `
+        <div style="text-align: center; padding: 20px; background: #0f172a; color: white; font-family: 'Tajawal', sans-serif;">
+            <h1 style="font-size: 2rem; color: #caa14a;">نظام الغياب الذكي</h1>
+            <h2 style="color: #94a3b8;">تقرير الفصل: ${grade}</h2>
+            <p style="color: #94a3b8;">التاريخ: ${new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p style="color: #caa14a; font-size: 1.1rem;">القائد التربوي: <strong>ذ/ عبده احمد العامري</strong></p>
+            <hr style="border-color: #caa14a; margin: 15px 0;">
+            
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 20px 0; direction: rtl;">
+                <div style="background: rgba(202,161,74,0.1); padding: 12px; border-radius: 12px; border: 1px solid #caa14a;">
+                    <div style="font-size: 1.3rem; font-weight: bold; color: #caa14a;">${totalStudents}</div>
+                    <div style="color: #94a3b8; font-size: 0.7rem;">عدد الطلاب</div>
+                </div>
+                <div style="background: rgba(239,68,68,0.1); padding: 12px; border-radius: 12px; border: 1px solid #ef4444;">
+                    <div style="font-size: 1.3rem; font-weight: bold; color: #ef4444;">${totalAbsences}</div>
+                    <div style="color: #94a3b8; font-size: 0.7rem;">إجمالي الغيابات</div>
+                </div>
+                <div style="background: rgba(16,185,129,0.1); padding: 12px; border-radius: 12px; border: 1px solid #10b981;">
+                    <div style="font-size: 1.3rem; font-weight: bold; color: #10b981;">${totalWithPermit}</div>
+                    <div style="color: #94a3b8; font-size: 0.7rem;">✅ برخصة</div>
+                </div>
+                <div style="background: rgba(239,68,68,0.1); padding: 12px; border-radius: 12px; border: 1px solid #ef4444;">
+                    <div style="font-size: 1.3rem; font-weight: bold; color: #ef4444;">${totalWithoutPermit}</div>
+                    <div style="color: #94a3b8; font-size: 0.7rem;">❌ بدون رخصة</div>
+                </div>
+                <div style="background: rgba(59,130,246,0.1); padding: 12px; border-radius: 12px; border: 1px solid #3b82f6;">
+                    <div style="font-size: 1.3rem; font-weight: bold; color: #3b82f6;">${avgAbsence}</div>
+                    <div style="color: #94a3b8; font-size: 0.7rem;">متوسط الغياب</div>
+                </div>
+                <div style="background: rgba(239,68,68,0.2); padding: 12px; border-radius: 12px; border: 2px solid #ef4444;">
+                    <div style="font-size: 1.3rem; font-weight: bold; color: #ef4444;">${warningStudents}</div>
+                    <div style="color: #94a3b8; font-size: 0.7rem;">⚠️ إنذار</div>
+                </div>
+            </div>
+
+            <hr style="border-color: #caa14a; margin: 20px 0;">
+            
+            <table style="width: 100%; border-collapse: collapse; margin: 15px 0; direction: rtl; text-align: center;">
+                <thead>
+                    <tr style="background: #caa14a; color: #0f172a;">
+                        <th style="padding: 8px; border: 1px solid #333;">#</th>
+                        <th style="padding: 8px; border: 1px solid #333;">اسم الطالب</th>
+                        <th style="padding: 8px; border: 1px solid #333;">رقم الهاتف</th>
+                        <th style="padding: 8px; border: 1px solid #333;">برخصة</th>
+                        <th style="padding: 8px; border: 1px solid #333;">بدون رخصة</th>
+                        <th style="padding: 8px; border: 1px solid #333;">الإجمالي</th>
+                        <th style="padding: 8px; border: 1px solid #333;">الإنذار</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+
+    students.sort((a, b) => (getStudentAbsence(b.id).total || 0) - (getStudentAbsence(a.id).total || 0)).forEach((student, index) => {
+        const data = getStudentAbsence(student.id);
+        const absCount = data.total || 0;
+        const isWarning = absCount >= MAX_ABSENCE_WARNING;
+        const bgColor = index % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)';
+        const warningText = isWarning ? '🔴 إنذار' : '✓';
+        const warningColor = isWarning ? '#ef4444' : '#10b981';
+        
+        html += `
+            <tr style="background: ${bgColor}; ${isWarning ? 'border-right: 4px solid #ef4444;' : ''}">
+                <td style="padding: 6px; border: 1px solid #333;">${index + 1}</td>
+                <td style="padding: 6px; border: 1px solid #333;">${student.name}</td>
+                <td style="padding: 6px; border: 1px solid #333;">${student.phone || 'غير متوفر'}</td>
+                <td style="padding: 6px; border: 1px solid #333; color: #10b981;">${data.withPermit || 0}</td>
+                <td style="padding: 6px; border: 1px solid #333; color: #ef4444;">${data.withoutPermit || 0}</td>
+                <td style="padding: 6px; border: 1px solid #333; font-weight: bold; color: ${isWarning ? '#ef4444' : '#caa14a'};">${absCount}</td>
+                <td style="padding: 6px; border: 1px solid #333; font-weight: bold; color: ${warningColor};">${warningText}</td>
+            </tr>
+        `;
+    });
+
+    html += `
+                </tbody>
+            </table>
+            <hr style="border-color: #caa14a; margin: 20px 0;">
+            <p style="color: #94a3b8; font-size: 0.8rem;">
+                🔴 الإنذار: الطلاب الذين تجاوزوا ${MAX_ABSENCE_WARNING} أيام غياب
+            </p>
+            <p style="color: #94a3b8; font-size: 0.8rem;">تم إنشاء التقرير بواسطة نظام الغياب الذكي © ${new Date().getFullYear()}</p>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;">
+                <i class="fa-solid fa-code"></i> برمجة وتطوير: <strong style="color: #caa14a;">نصر العامري</strong>
+            </p>
+        </div>
+    `;
+
+    return html;
+}
+
+function openPrintWindow(content, fileName = 'طباعة') {
+    const printWindow = window.open('', '_blank', 'width=900,height=700');
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <title>${fileName}</title>
+            <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+            <style>
+                body {
+                    margin: 0;
+                    padding: 20px;
+                    background: #0f172a;
+                    font-family: 'Tajawal', sans-serif;
+                }
+                * {
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                }
+                @media print {
+                    body { padding: 0; }
+                }
+            </style>
+        </head>
+        <body>
+            ${content}
+            <script>
+                setTimeout(() => {
+                    window.print();
+                }, 500);
+            <\/script>
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
+    showToast(`✅ تم فتح نافذة الطباعة`);
+}
+
+function generateWarningMessage() {
+    const selectedGrade = document.getElementById('classSelect').value;
+    if (!selectedGrade) {
+        showToast("⚠️ يرجى اختيار الفصل أولاً", true);
+        return;
+    }
+
+    if (!currentClassStudents.length) {
+        showToast("⚠️ لا توجد بيانات طلاب لهذا الفصل", true);
+        return;
+    }
+
+    const warningStudents = currentClassStudents.filter(student => {
+        const data = getStudentAbsence(student.id);
+        return data.total >= MAX_ABSENCE_WARNING;
+    });
+
+    if (warningStudents.length === 0) {
+        showToast(`✅ لا يوجد طلاب تجاوزوا ${MAX_ABSENCE_WARNING} أيام غياب في فصل ${selectedGrade}`, false);
+        return;
+    }
+
+    warningStudents.sort((a, b) => (getStudentAbsence(b.id).total || 0) - (getStudentAbsence(a.id).total || 0));
+
+    window._warningStudents = warningStudents;
+
+    showIndividualMessagesDialog(warningStudents, selectedGrade);
+}
+
+function showIndividualMessagesDialog(warningStudents, grade) {
+    const overlay = document.createElement('div');
+    overlay.id = 'individualMessagesOverlay';
+    overlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        z-index: 999999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: fadeIn 0.3s ease;
+    `;
+
+    const dialog = document.createElement('div');
+    dialog.style.cssText = `
+        background: #1e293b;
+        border: 2px solid #ef4444;
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 750px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(239, 68, 68, 0.3);
+        animation: lockCardIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        direction: rtl;
+        font-family: 'Tajawal', sans-serif;
+    `;
+
+    let messagesHTML = '';
+    
+    warningStudents.forEach((student, index) => {
+        const data = getStudentAbsence(student.id);
+        const absCount = data.total;
+        const phone = student.phone || 'رقم غير متوفر';
+        
+        let msg = `الاخ ولي امر الطالب ${student.name}\n`;
+        msg += `ابنكم تجاوز غيابه عن ${MAX_ABSENCE_WARNING} أيام (برخصة: ${data.withPermit}، بدون رخصة: ${data.withoutPermit})، وهذا إنذار رسمي بالفصل.\n`;
+        msg += `مدير المدرسة: ${PRINCIPAL}`;
+        
+        messagesHTML += `
+            <div style="background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.15); border-radius: 12px; padding: 14px; margin-bottom: 12px; border-right: 3px solid #ef4444;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="background: #ef4444; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem;">${index + 1}</span>
+                        <span style="font-weight: 700; font-size: 1.05rem; color: #f8fafc;">${student.name}</span>
+                    </div>
+                    <span style="color: #94a3b8; font-size: 0.8rem; background: rgba(255,255,255,0.05); padding: 2px 10px; border-radius: 12px;">
+                        <i class="fa-solid fa-phone"></i> ${phone}
+                    </span>
+                </div>
+                <div style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 0.85rem; color: #e2e8f0; line-height: 1.8; text-align: right; white-space: pre-wrap; max-height: 120px; overflow-y: auto;">
+                    ${msg}
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="sendSingleWhatsApp('${student.id}', '${escapeHtml(student.name)}', '${phone}')" style="background: linear-gradient(135deg, #25D366, #128C7E); border: none; padding: 6px 16px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; color: white; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; flex: 1; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> غياب واتس
+                    </button>
+                    <button onclick="sendSingleSms('${student.id}', '${escapeHtml(student.name)}', '${phone}')" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; padding: 6px 16px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; color: white; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; flex: 1; justify-content: center;">
+                        <i class="fa-solid fa-comment-sms"></i> رسالة نصية
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+
+    dialog.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="color: #ef4444; font-size: 1.3rem; margin: 0; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-triangle-exclamation"></i> رسائل الإنذار الفردية
+            </h2>
+            <span style="background: rgba(239,68,68,0.2); color: #ef4444; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">
+                ${warningStudents.length} طالب
+            </span>
+        </div>
+        
+        <div style="max-height: 450px; overflow-y: auto; margin-bottom: 15px;">
+            ${messagesHTML}
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
+            <button onclick="closeIndividualMessages()" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 10px 24px; border-radius: 12px; font-weight: bold; font-size: 0.9rem; color: #94a3b8; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-times"></i> إغلاق
+            </button>
+        </div>
+    `;
+
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeIndividualMessages();
+    });
+}
+
+function sendSingleWhatsApp(studentId, studentName, phone) {
+    if (!phone || phone === '' || phone === 'رقم غير متوفر') {
+        showToast("⚠️ لا يوجد رقم هاتف لهذا الطالب", true);
+        return;
+    }
+
+    const data = getStudentAbsence(studentId);
+    let msg = `الاخ ولي امر الطالب ${studentName}\n`;
+    msg += `ابنكم تجاوز غيابه عن ${MAX_ABSENCE_WARNING} أيام (برخصة: ${data.withPermit}، بدون رخصة: ${data.withoutPermit})، وهذا إنذار رسمي بالفصل.\n`;
+    msg += `مدير المدرسة: ${PRINCIPAL}`;
+
+    const cleanPhone = phone.replace(/[^0-9+]/g, '');
+    const waPhone = cleanPhone.startsWith('+') ? cleanPhone : `966${cleanPhone.replace(/^0/, '')}`;
+    
+    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast(`✅ تم فتح واتساب لإرسال إنذار لـ ${studentName}`);
+}
+
+function sendSingleSms(studentId, studentName, phone) {
+    if (!phone || phone === '' || phone === 'رقم غير متوفر') {
+        showToast("⚠️ لا يوجد رقم هاتف لهذا الطالب", true);
+        return;
+    }
+
+    const data = getStudentAbsence(studentId);
+    let msg = `الاخ ولي امر الطالب ${studentName}\n`;
+    msg += `ابنكم تجاوز غيابه عن ${MAX_ABSENCE_WARNING} أيام (برخصة: ${data.withPermit}، بدون رخصة: ${data.withoutPermit})، وهذا إنذار رسمي بالفصل.\n`;
+    msg += `مدير المدرسة: ${PRINCIPAL}`;
+
+    const cleanPhone = phone.replace(/[^0-9]/g, '');
+    
+    window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(msg)}`;
+    showToast(`✅ تم فتح تطبيق الرسائل لإرسال إنذار لـ ${studentName}`);
+}
+
+function closeIndividualMessages() {
+    const overlay = document.getElementById('individualMessagesOverlay');
+    if (overlay) {
+        overlay.style.opacity = '0';
+        overlay.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => overlay.remove(), 300);
+    }
+}
+</script>
+<script>
+// ============================================
+// 🔥 تسجيل Service Worker مع تأكيد التثبيت
+// ============================================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+            .then(reg => {
+                console.log('✅ Service Worker مسجل بنجاح');
+                
+                // تأكيد أن الـ SW نشط
+                if (reg.active) {
+                    console.log('✅ Service Worker نشط');
+                }
+                
+                // إرسال رسالة للتحقق
+                reg.active?.postMessage({ type: 'GET_CACHE_SIZE' });
+            })
+            .catch(err => {
+                console.log('❌ فشل تسجيل Service Worker:', err);
+            });
+    });
+}
+
+// ============================================
+// 📱 التحقق من حالة التثبيت (PWA)
+// ============================================
+if (window.navigator.standalone) {
+    console.log('✅ التطبيق يعمل كـ PWA (iOS)');
+} else if (window.matchMedia('(display-mode: standalone)').matches) {
+    console.log('✅ التطبيق يعمل كـ PWA (Android)');
+}
+</script>
+</body>
+</html>
