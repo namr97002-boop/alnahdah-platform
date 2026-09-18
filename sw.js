@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart-absence-v14-pwa';
+const CACHE_NAME = 'smart-absence-v15-pwa';
 
 // ============================================
 // ✅ فقط الملفات المحلية (بدون CDN)
